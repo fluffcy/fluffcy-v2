@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Fluffcy brand */
+  --color-navy: #1b3a4b;
+  --color-navy-700: #234a5f;
+  --color-navy-300: #8aa3b0;
+  --color-mint: #7ec8a0;
+  --color-mint-600: #5fb185;
+  --color-mint-100: #e3f4ea;
+  --color-cream: #f7efe4;
+  --color-cream-200: #efe3d1;
+  --color-ink: #1f2a30;
+  --color-muted: #5b6b73;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
+
+/* Long-form text (terms, privacy, about) */
+.prose-fluffcy h1 { @apply text-3xl font-extrabold text-navy mb-6; }
+.prose-fluffcy h2 { @apply text-xl font-bold text-navy mt-8 mb-3; }
+.prose-fluffcy h3 { @apply text-lg font-semibold text-navy mt-6 mb-2; }
+.prose-fluffcy p { @apply mb-4 leading-relaxed; }
+.prose-fluffcy ul { @apply list-disc pl-6 mb-4 space-y-1; }
+.prose-fluffcy ol { @apply list-decimal pl-6 mb-4 space-y-1; }
+.prose-fluffcy a { @apply text-navy underline underline-offset-2; }
+.prose-fluffcy strong { @apply font-semibold text-navy; }

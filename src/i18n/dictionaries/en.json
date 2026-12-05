@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Fluffcy — Trusted pet care in Cyprus",
+    "description": "Find trusted pet sitters, dog walkers, groomers, boarding, pet taxis and vets across Cyprus."
+  },
+  "nav": {
+    "findCare": "Find pet care",
+    "howItWorks": "How it works",
+    "about": "About",
+    "becomeCarer": "Become a carer",
+    "login": "Log in",
+    "signup": "Sign up",
+    "menu": "Menu"
+  },
+  "footer": {
+    "tagline": "Trusted pet care across Cyprus.",
+    "company": "Fluffcy",
+    "legal": "Legal",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
+  },
+  "services": {
+    "pet_sitting": { "name": "Pet sitting", "short": "A carer visits or stays with your pet at home." },
+    "dog_walking": { "name": "Dog walking", "short": "Regular walks while you're at work or away." },
+    "grooming": { "name": "Grooming", "short": "Baths, haircuts, nails and more." },
+    "boarding": { "name": "Boarding", "short": "Your pet stays at the carer's home." },
+    "pet_taxi": { "name": "Pet taxi & relocation", "short": "Safe transport to the vet, airport or a new home." },
+    "vet_services": { "name": "Vet services", "short": "Clinics and vets for check-ups and care." }
+  },
+  "home": {
+    "heroTitle": "Loving pet care, right here in Cyprus",
+    "heroSubtitle": "Book trusted sitters, walkers, groomers and vets near you — all checked by our team before they appear on Fluffcy.",
+    "searchService": "What do you need?",
+    "searchAnyService": "Any service",
+    "searchArea": "Where?",
+    "searchAreaPlaceholder": "e.g. Limassol, Nicosia, Paphos",
+    "searchButton": "Search",
+    "servicesTitle": "Everything your pet needs",
+    "trustTitle": "Why pet owners choose Fluffcy",
+    "trust1Title": "Every listing reviewed",
+    "trust1Text": "Our team checks every carer's listing and ID before it goes live.",
+    "trust2Title": "Secure payments",
+    "trust2Text": "Pay safely online. Carers are paid only after the booking ends.",
+    "trust3Title": "Chat before you book",
+    "trust3Text": "Message carers directly on Fluffcy to ask questions and meet first.",
+    "carerTitle": "Love animals? Earn as a Fluffcy carer",
+    "carerText": "Set your own prices and availability. Listing is free and you keep 100% of your price.",
+    "carerButton": "Become a carer"
+  },
+  "howItWorks": {
+    "title": "How Fluffcy works",
+    "intro": "Fluffcy connects pet owners in Cyprus with trusted local carers and vets.",
+    "ownersTitle": "For pet owners",
+    "owners": [
+      { "title": "Search", "text": "Find carers near you by service, location and price on the map." },
+      { "title": "Message & request", "text": "Ask questions, then send a booking request with your dates and pets." },
+      { "title": "Pay securely", "text": "Once the carer accepts, pay online. A 7% service fee keeps Fluffcy running." },
+      { "title": "Relax & review", "text": "Enjoy peace of mind, then leave a review to help other owners." }
+    ],
+    "carersTitle": "For carers and vets",
+    "carers": [
+      { "title": "Create your listing", "text": "Describe your service, add photos, your area, price and availability." },
+      { "title": "Get approved", "text": "Our team reviews your listing and ID, usually within a day." },
+      { "title": "Accept bookings", "text": "Connect your bank account with Stripe and accept the requests that suit you." },
+      { "title": "Get paid", "text": "You keep 100% of your price — it's sent to your bank after the booking ends." }
+    ],
+    "cta": "Find pet care"
+  },
+  "about": {
+    "title": "About Fluffcy"
+  },
+  "legal": {
+    "terms": "Terms of service",
+    "privacy": "Privacy policy"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "text": "We're building this part of the new Fluffcy. Check back soon!",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "Sorry, we couldn't find that page.",
+    "back": "Back to home"
+  }
+}

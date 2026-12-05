@@ -1,0 +1,19 @@
+# Render Blueprint — creates the Fluffcy web service.
+# Secrets are NOT stored here: values marked `sync: false` are entered in the Render dashboard.
+services:
+  - type: web
+    name: fluffcy
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
