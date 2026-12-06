@@ -212,6 +212,8 @@ Notes:
 - Sharetribe uses Stripe *Custom* accounts, which can't be turned into Express accounts — carers will reconnect Stripe once (2–3 min). Booking/transaction history is not migrated (can be added if you want an archive).
 ✅ *You test:* dry run against a dev database, compare counts with the Sharetribe Console.
 
+**Domain plan.** fluffcy.com is registered and its DNS is managed at **Cloudflare**; today it points to Sharetribe (`www` → `proxy.mysharetribe.com`). Until launch the new site lives at `https://fluffcy.onrender.com` (optionally also `new.fluffcy.com`, which doesn't affect Sharetribe). At switch-over we add `fluffcy.com` + `www.fluffcy.com` as custom domains in Render and repoint those two Cloudflare records — customers then only ever see fluffcy.com.
+
 **M10 — Launch / switch-over (late December / early January)**
 Production Supabase project, Stripe **live** keys + live webhook, Brevo sender domain (SPF/DKIM on fluffcy.com), final import run, point fluffcy.com DNS to Render, send "set your password" emails, monitor. Sharetribe stays untouched until you cancel it.
 🔑 Production Supabase keys, Stripe live keys + live webhook secret, Brevo domain authentication (DNS records I'll give you), access to your domain's DNS settings, your Terms/Privacy/About texts final.
