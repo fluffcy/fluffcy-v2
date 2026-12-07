@@ -37,6 +37,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/[lang]/se
       lat: r.lat_public,
       lng: r.lng_public,
       pinLabel: price,
+      rating: r.avg_rating,
+      reviewCount: r.review_count,
     };
   });
 

@@ -29,6 +29,8 @@ export type SearchResult = {
   lng_public: number | null;
   booking_mode: "request_and_pay" | "enquiry_only";
   cover: string | null;
+  avg_rating: number | null;
+  review_count: number;
 };
 
 /** Turn ?service=…&district=… into safe, validated filters. Anything unexpected is ignored. */
@@ -95,8 +97,14 @@ export async function searchListings(f: SearchFilters): Promise<SearchResult[]> 
     .limit(100);
   if (error) throw new Error(`search failed: ${error.message}`);
 
+  const ids = (data ?? []).map((l) => l.id);
+  const { data: ratings } = ids.length ? await supabase.rpc("listing_ratings", { ids }) : { data: [] };
+  const byId = new Map(((ratings ?? []) as { listing_id: string; avg_rating: number; review_count: number }[]).map((r) => [r.listing_id, r]));
+
   return (data ?? []).map(({ listing_photos, ...l }) => ({
-    ...(l as Omit<SearchResult, "cover">),
+    ...(l as Omit<SearchResult, "cover" | "avg_rating" | "review_count">),
     cover: listing_photos?.[0]?.storage_path ?? null,
+    avg_rating: byId.has(l.id) ? Number(byId.get(l.id)!.avg_rating) : null,
+    review_count: byId.get(l.id)?.review_count ?? 0,
   }));
 }

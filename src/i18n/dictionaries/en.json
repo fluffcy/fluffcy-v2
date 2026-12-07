@@ -587,7 +587,8 @@
       "expired": "⌛ Booking request expired",
       "completed": "🏁 Booking completed",
       "refunded": "↩️ Booking refunded",
-      "view": "View booking"
+      "view": "View booking",
+      "reviewed": "⭐ A review was posted"
     }
   },
   "payouts": {
@@ -617,5 +618,45 @@
     "night": "night",
     "trip": "trip",
     "consultation": "consultation"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "none": "No reviews yet.",
+    "count": "{n} reviews",
+    "countOne": "1 review",
+    "new": "New",
+    "leaveTitle": "How did it go?",
+    "leaveOwner": "Rate {name} — your review helps other pet owners.",
+    "leaveProvider": "Rate {name} as a pet owner — only carers and vets see this.",
+    "rating": "Your rating",
+    "stars": [
+      "Terrible",
+      "Poor",
+      "OK",
+      "Good",
+      "Excellent"
+    ],
+    "body": "Your review",
+    "bodyPlaceholder": "What went well? Anything others should know?",
+    "submit": "Post review",
+    "deadline": "You can review until {date}.",
+    "yours": "Your review",
+    "theirs": "{name}'s review of you",
+    "thanks": "Thank you for your review!",
+    "ownerRating": "Rated by carers",
+    "noOwnerRating": "New on Fluffcy — no reviews from carers yet.",
+    "errors": {
+      "generic": "Couldn't post the review. Please try again.",
+      "rating": "Please choose 1 to 5 stars.",
+      "already": "You've already reviewed this booking.",
+      "closed": "The review period has ended."
+    },
+    "leaveCta": "⭐ Leave a review"
+  },
+  "provider": {
+    "memberSince": "Member since {year}",
+    "listings": "Services",
+    "reviews": "What pet owners say",
+    "noListings": "No services available right now."
   }
 }

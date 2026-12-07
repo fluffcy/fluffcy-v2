@@ -25,11 +25,12 @@ export type Booking = {
   status: BookingStatus;
   expires_at: string | null;
   paid_at: string | null;
+  completed_at: string | null;
   created_at: string;
 };
 
 export const BOOKING_COLUMNS =
-  "id, listing_id, owner_id, provider_id, conversation_id, start_date, end_date, units_per_day, quantity, unit_price_cents, subtotal_cents, service_fee_pct, service_fee_cents, commission_cents, total_cents, payout_cents, note, decline_reason, status, expires_at, paid_at, created_at";
+  "id, listing_id, owner_id, provider_id, conversation_id, start_date, end_date, units_per_day, quantity, unit_price_cents, subtotal_cents, service_fee_pct, service_fee_cents, commission_cents, total_cents, payout_cents, note, decline_reason, status, expires_at, paid_at, completed_at, created_at";
 
 /** Days between two YYYY-MM-DD dates (UTC-safe). */
 export function dayDiff(a: string, b: string) {
@@ -83,4 +84,14 @@ export function parseBookingNote(body: string): { event: string; bookingId: stri
 /** Today in Cyprus as YYYY-MM-DD. */
 export function cyprusToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Nicosia" }).format(new Date());
+}
+
+/** Reviews can be written for 14 days after a booking is completed (the database enforces this too). */
+export const REVIEW_DAYS = 14;
+export function reviewDeadline(completedAt: string | null): Date | null {
+  return completedAt ? new Date(Date.parse(completedAt) + REVIEW_DAYS * 86_400_000) : null;
+}
+export function reviewWindowOpen(completedAt: string | null): boolean {
+  const d = reviewDeadline(completedAt);
+  return !!d && d.getTime() > Date.now();
 }

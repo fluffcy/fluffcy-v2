@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { formatRange, type BookingStatus } from "@/lib/bookings";
+import { formatRange, reviewWindowOpen, type BookingStatus } from "@/lib/bookings";
 import { formatEuro } from "@/lib/listings";
 import { Card } from "@/components/ui";
 
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.booking.listTitle };
 }
 
-type Row = { id: string; status: BookingStatus; start_date: string; end_date: string; total_cents: number; payout_cents: number; owner_id: string; listing: { title: string } | { title: string }[] | null };
+type Row = { id: string; status: BookingStatus; start_date: string; end_date: string; total_cents: number; payout_cents: number; owner_id: string; completed_at: string | null; listing: { title: string } | { title: string }[] | null };
 
 export default async function BookingsPage() {
   const { t, locale, href } = await getI18n();
@@ -23,11 +23,14 @@ export default async function BookingsPage() {
   const supabase = await createClient();
   const { data } = await supabase
     .from("bookings")
-    .select("id, status, start_date, end_date, total_cents, payout_cents, owner_id, listing:listings(title)")
+    .select("id, status, start_date, end_date, total_cents, payout_cents, owner_id, completed_at, listing:listings(title)")
     .or(`owner_id.eq.${profile.id},provider_id.eq.${profile.id}`)
     .order("start_date", { ascending: false })
     .limit(200);
   const rows = (data ?? []) as Row[];
+  const { data: myReviews } = await supabase.from("reviews").select("booking_id").eq("author_id", profile.id);
+  const reviewed = new Set((myReviews ?? []).map((r) => r.booking_id));
+  const needsReview = (r: Row) => r.status === "completed" && !reviewed.has(r.id) && reviewWindowOpen(r.completed_at);
   const mine = rows.filter((r) => r.owner_id === profile.id);
   const forMe = rows.filter((r) => r.owner_id !== profile.id);
   const bt = t.booking;
@@ -47,6 +50,7 @@ export default async function BookingsPage() {
                 </span>
               </div>
               <p className="mt-1 text-sm text-muted">{formatRange(r.start_date, r.end_date, locale)} · {formatEuro(asOwner ? r.total_cents : r.payout_cents, locale)}</p>
+              {needsReview(r) && <p className="mt-2 text-sm font-bold text-amber-700">{t.reviews.leaveCta}</p>}
             </Link>
           </li>
         );

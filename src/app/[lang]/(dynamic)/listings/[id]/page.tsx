@@ -43,12 +43,15 @@ export default async function ListingPage({ params, searchParams }: PageProps<"/
   const supabase = await createClient();
   const today = cyprusToday();
   const until = new Date(Date.parse(`${today}T00:00:00Z`) + 200 * 86_400_000).toISOString().slice(0, 10);
-  const [{ data: photos }, { data: exceptions }, { data: providerRows }, { data: booked }] = await Promise.all([
+  const [{ data: photos }, { data: exceptions }, { data: providerRows }, { data: booked }, { data: ratingRows }, { data: reviewRows }] = await Promise.all([
     supabase.from("listing_photos").select("id, storage_path").eq("listing_id", id).order("position"),
     supabase.from("listing_availability").select("date, status").eq("listing_id", id).gte("date", today),
     supabase.rpc("public_profile", { pid: listing.provider_id }),
     supabase.rpc("listing_booked_days", { lid: id, from_date: today, to_date: until }),
+    supabase.rpc("listing_ratings", { ids: [id] }),
+    supabase.rpc("listing_reviews", { lid: id, max_rows: 50 }),
   ]);
+  const ratingRow = (ratingRows as { avg_rating: number; review_count: number }[] | null)?.[0];
   const provider = providerRows?.[0] ?? null;
   const lp = t.listingPage;
   const name = provider?.first_name ?? "";
@@ -106,6 +109,9 @@ export default async function ListingPage({ params, searchParams }: PageProps<"/
           ...((booked ?? []) as string[]).map((date) => ({ date, status: "blocked" as const })), // fully booked
         ]}
         sidebar={sidebar}
+        rating={ratingRow ? { avg: Number(ratingRow.avg_rating), count: ratingRow.review_count } : null}
+        reviews={(reviewRows ?? []) as { id: string; rating: number; body: string; created_at: string; author_first_name: string }[]}
+        providerHref={href(`/providers/${listing.provider_id}`)}
       />
     </div>
   );

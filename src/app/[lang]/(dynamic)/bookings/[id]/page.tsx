@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { BOOKING_COLUMNS, formatDeadline, formatRange, type Booking } from "@/lib/bookings";
+import { BOOKING_COLUMNS, formatDeadline, formatRange, reviewDeadline, reviewWindowOpen, type Booking } from "@/lib/bookings";
 import { formatEuro, unitFor } from "@/lib/listings";
 import type { ServiceCode } from "@/lib/services";
 import { confirmCheckoutSession, stripeConfigured } from "@/lib/stripe";
@@ -12,6 +12,8 @@ import { emailBookingEvent } from "@/lib/email";
 import { acceptBooking, cancelBookingRequest, declineBooking } from "@/app/actions/bookings";
 import { payBooking } from "@/app/actions/payments";
 import { Alert, Card, ConfirmButton, inputClass } from "@/components/ui";
+import { ReviewForm } from "@/components/reviews/ReviewForm";
+import { Stars } from "@/components/reviews/Stars";
 
 // Depends on the logged-in user, so it renders on every request.
 export const instant = false;
@@ -52,12 +54,20 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
   const isOwner = b.owner_id === profile.id;
   const isProvider = b.provider_id === profile.id;
 
-  const [{ data: pets }, { data: names }, { data: contact }, { data: me }] = await Promise.all([
+  const [{ data: pets }, { data: names }, { data: contact }, { data: me }, { data: reviews }, { data: ownerRating }] = await Promise.all([
     supabase.from("booking_pets").select("pet:pets(id, name, species, breed, size, notes)").eq("booking_id", id),
     supabase.rpc("public_profile", { pid: isOwner ? b.provider_id : b.owner_id }),
     supabase.rpc("booking_contact", { bid: id }),
     supabase.from("profiles").select("stripe_charges_enabled, stripe_payouts_enabled").eq("id", profile.id).single(),
+    supabase.from("reviews").select("author_id, rating, body, created_at").eq("booking_id", id),
+    isProvider ? supabase.rpc("owner_rating", { oid: b.owner_id }) : Promise.resolve({ data: null }),
   ]);
+  const myReview = reviews?.find((r) => r.author_id === profile.id);
+  const theirReview = reviews?.find((r) => r.author_id !== profile.id);
+  const deadline14 = reviewDeadline(b.completed_at);
+  const canReview = b.status === "completed" && !myReview && reviewWindowOpen(b.completed_at);
+  const rv = t.reviews;
+  const owRating = (ownerRating as { avg_rating: number | null; review_count: number }[] | null)?.[0];
   const other = names?.[0]?.first_name ?? "";
   const bt = t.booking;
   const unit = unitFor(listing.service_type);
@@ -90,6 +100,43 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
         <p className="mt-3 font-semibold text-navy">{explain}</p>
         {b.status === "declined" && b.decline_reason && <p className="mt-1 text-sm text-muted">“{b.decline_reason}”</p>}
       </div>
+
+      {/* Reviews (after a completed booking) */}
+      {b.status === "completed" && (
+        <Card className="space-y-5">
+          {canReview && deadline14 && (
+            <div>
+              <h2 className="text-lg font-bold text-navy">{rv.leaveTitle}</h2>
+              <p className="mb-4 text-sm text-muted">
+                {(isOwner ? rv.leaveOwner : rv.leaveProvider).replace("{name}", other)}{" "}
+                {rv.deadline.replace("{date}", deadline14.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Nicosia" }))}
+              </p>
+              <ReviewForm bookingId={id} labels={{ rating: rv.rating, stars: rv.stars, body: rv.body, bodyPlaceholder: rv.bodyPlaceholder, submit: rv.submit, thanks: rv.thanks, errors: rv.errors }} />
+            </div>
+          )}
+          {myReview && (
+            <div>
+              <h3 className="text-sm font-semibold text-navy">{rv.yours}</h3>
+              <div className="mt-1"><Stars rating={myReview.rating} /></div>
+              {myReview.body && <p className="mt-1 whitespace-pre-line text-sm">{myReview.body}</p>}
+            </div>
+          )}
+          {theirReview && (
+            <div>
+              <h3 className="text-sm font-semibold text-navy">{rv.theirs.replace("{name}", other)}</h3>
+              <div className="mt-1"><Stars rating={theirReview.rating} /></div>
+              {theirReview.body && <p className="mt-1 whitespace-pre-line text-sm">{theirReview.body}</p>}
+            </div>
+          )}
+        </Card>
+      )}
+
+      {/* Carers see how other carers rated this owner */}
+      {isProvider && b.status === "requested" && (
+        <p className="text-sm text-muted">
+          {owRating?.review_count ? <>{rv.ownerRating}: <Stars rating={Number(owRating.avg_rating)} count={owRating.review_count} /></> : rv.noOwnerRating}
+        </p>
+      )}
 
       {/* Actions */}
       {(isProvider && b.status === "requested") && (

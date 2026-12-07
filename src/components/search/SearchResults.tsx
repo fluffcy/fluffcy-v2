@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { SearchMap } from "@/components/map/SearchMap";
+import { Stars } from "@/components/reviews/Stars";
 import type { MapPin } from "@/components/map/SearchMapInner";
 
 export type ResultCard = {
@@ -21,6 +22,8 @@ export type ResultCard = {
   lat: number | null;
   lng: number | null;
   pinLabel: string;
+  rating: number | null;
+  reviewCount: number;
 };
 
 export type ResultLabels = {
@@ -123,6 +126,7 @@ export function SearchResults({
                     <div className="p-4">
                       <h3 className="truncate font-bold text-navy group-hover:text-mint-600">{r.title}</h3>
                       {r.area && <p className="truncate text-sm text-muted">📍 {r.area}</p>}
+                      {r.rating != null && <div className="mt-1"><Stars rating={r.rating} count={r.reviewCount} /></div>}
                       <p className="mt-2 text-navy">
                         <span className="text-lg font-extrabold">{r.priceLabel}</span>{" "}
                         <span className="text-sm text-muted">{r.unitLabel}</span>

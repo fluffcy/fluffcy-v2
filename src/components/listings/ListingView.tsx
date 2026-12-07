@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Stars } from "@/components/reviews/Stars";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { SERVICE_TYPES } from "@/lib/services";
@@ -16,6 +18,9 @@ export function ListingView({
   provider,
   exceptions,
   sidebar,
+  rating,
+  reviews,
+  providerHref,
 }: {
   t: Dictionary;
   locale: string;
@@ -25,6 +30,9 @@ export function ListingView({
   exceptions: { date: string; status: "open" | "blocked" }[];
   /** Booking box (public) or admin actions */
   sidebar?: ReactNode;
+  rating?: { avg: number; count: number } | null;
+  reviews?: { id: string; rating: number; body: string; created_at: string; author_first_name: string }[];
+  providerHref?: string;
 }) {
   const service = SERVICE_TYPES.find((s) => s.code === listing.service_type)!;
   const [cover, ...rest] = photos;
@@ -65,9 +73,14 @@ export function ListingView({
           <div>
             <p className="text-sm font-semibold text-mint-600">{service.icon} {t.services[listing.service_type].name}</p>
             <h1 className="mt-1 text-3xl font-extrabold text-navy">{listing.title}</h1>
+            {rating && rating.count > 0 && (
+              <a href="#reviews" className="mt-2 inline-block"><Stars rating={rating.avg} count={rating.count} /></a>
+            )}
             <p className="mt-2 text-muted">
               {listing.area && <>📍 {listing.area} · </>}
-              {provider && lp.by.replace("{name}", provider.first_name)}
+              {provider && (providerHref ? (
+                <Link href={providerHref} className="underline decoration-cream-200 underline-offset-2 hover:text-navy">{lp.by.replace("{name}", provider.first_name)}</Link>
+              ) : lp.by.replace("{name}", provider.first_name))}
               {provider && <> · {lp.memberSince.replace("{year}", String(new Date(provider.member_since).getFullYear()))}</>}
             </p>
           </div>
@@ -88,6 +101,31 @@ export function ListingView({
               <h2 className="mb-3 text-lg font-bold text-navy">{lp.location}</h2>
               <MapView lat={listing.lat_public} lng={listing.lng_public} approximate height={260} />
               <p className="mt-2 text-xs text-muted">{lp.locationNote}</p>
+            </Card>
+          )}
+
+          {reviews && (
+            <Card>
+              <h2 id="reviews" className="scroll-mt-24 text-lg font-bold text-navy">
+                {t.reviews.title}
+                {rating && rating.count > 0 && <span className="ml-2 align-middle"><Stars rating={rating.avg} count={rating.count} /></span>}
+              </h2>
+              {reviews.length === 0 ? (
+                <p className="mt-2 text-sm text-muted">{t.reviews.none}</p>
+              ) : (
+                <ul className="mt-4 divide-y divide-cream-200">
+                  {reviews.map((r) => (
+                    <li key={r.id} className="py-4 first:pt-0">
+                      <div className="flex flex-wrap items-center gap-2 text-sm">
+                        <strong className="text-navy">{r.author_first_name}</strong>
+                        <Stars rating={r.rating} />
+                        <span className="text-muted">· {new Date(r.created_at).toLocaleDateString(locale === "en" ? "en-GB" : locale, { month: "long", year: "numeric" })}</span>
+                      </div>
+                      {r.body && <p className="mt-1 whitespace-pre-line text-sm leading-relaxed">{r.body}</p>}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Card>
           )}
 
