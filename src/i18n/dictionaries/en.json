@@ -204,7 +204,7 @@
   },
   "pets": {
     "title": "My pets",
-    "welcome": "Welcome to Fluffcy! Add your pets so carers know who they'll be looking after.",
+    "welcome": "🎉 Your email is verified and you're logged in. Welcome to Fluffcy! Add your pets so carers know who they'll be looking after.",
     "empty": "You haven't added any pets yet.",
     "add": "Add a pet",
     "edit": "Edit",
@@ -241,6 +241,10 @@
     "hello": "Hi {name}!",
     "createListingTitle": "Create your listing",
     "createListingText": "Tell pet owners about your service, set your price and availability, and submit it for review. Listings are built in the next step of the new Fluffcy.",
-    "createListingSoon": "Listing creation is coming very soon."
+    "createListingSoon": "Listing creation is coming very soon.",
+    "verified": "🎉 Your email is verified and you're logged in. Welcome to Fluffcy!",
+    "listingSoonTitle": "Your listing form is on its way",
+    "listingSoonText": "Very soon you'll create your listing here: service, description, price, photos, area and availability. We'll let you know as soon as it's ready.",
+    "goAccount": "View your account"
   }
 }

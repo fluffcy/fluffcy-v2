@@ -45,7 +45,7 @@ export async function requireProfile(locale: Locale, next: string): Promise<Prof
 /** Where to send someone right after they log in / verify their email. */
 export function homeFor(role: Role, locale: Locale, firstTime = false): string {
   if (role === "owner") return localePath(locale, firstTime ? "/pets?welcome=1" : "/pets");
-  return localePath(locale, firstTime ? "/dashboard/listings/new" : "/dashboard");
+  return localePath(locale, firstTime ? "/dashboard/listings/new?welcome=1" : "/dashboard");
 }
 
 /** Only allow same-site relative redirects (prevents ?next=https://evil.com). */
