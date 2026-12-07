@@ -609,5 +609,13 @@
     "night": "nights",
     "trip": "trips",
     "consultation": "consultations"
+  },
+  "unitsOne": {
+    "visit": "visit",
+    "walk": "walk",
+    "session": "session",
+    "night": "night",
+    "trip": "trip",
+    "consultation": "consultation"
   }
 }

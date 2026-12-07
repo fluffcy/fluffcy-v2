@@ -43,7 +43,8 @@ export async function connectStripe(form: FormData) {
       email,
       business_type: "individual",
       capabilities: { card_payments: { requested: true }, transfers: { requested: true } },
-      business_profile: { product_description: "Pet care services booked through Fluffcy", url: siteUrl() },
+      // A description is enough (carers usually have no website); Stripe rejects localhost URLs anyway.
+      business_profile: { product_description: "Pet care services booked through Fluffcy (fluffcy.com)", mcc: "7299" },
       metadata: { fluffcy_user_id: profile.id },
     });
     accountId = account.id;
@@ -93,6 +94,7 @@ export async function payBooking(form: FormData) {
   try {
     const session = await stripe().checkout.sessions.create({
       mode: "payment",
+      adaptive_pricing: { enabled: false }, // always charge in EUR — no currency conversion fee for owners
       customer_email: email || undefined,
       locale: "auto", // Stripe follows the browser language (Greek/Russian supported)
       line_items: [

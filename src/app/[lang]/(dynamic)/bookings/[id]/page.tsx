@@ -105,7 +105,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
             {hidden}
             <label className="block text-sm font-semibold text-navy">
               {bt.declineReason}
-              <textarea name="reason" rows={2} maxLength={1000} className={`${inputClass} mt-1`} />
+              <textarea name="reason" rows={3} maxLength={1000} className={`${inputClass} mt-1 block min-h-20 font-normal`} />
             </label>
             <button className="rounded-full border-2 border-red-700 px-5 py-2 font-bold text-red-700 hover:bg-red-50">{bt.decline}</button>
           </form>
@@ -124,7 +124,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div><dt className="font-semibold text-navy">{bt.service}</dt><dd>{t.services[listing.service_type].name}</dd></div>
           <div><dt className="font-semibold text-navy">{bt.when}</dt><dd>{formatRange(b.start_date, b.end_date, locale)}</dd></div>
-          <div><dt className="font-semibold text-navy">{bt.quantity}</dt><dd>{b.quantity} {t.unitsPlural[unit]}</dd></div>
+          <div><dt className="font-semibold text-navy">{bt.quantity}</dt><dd>{b.quantity} {b.quantity === 1 ? t.unitsOne[unit] : t.unitsPlural[unit]}</dd></div>
         </dl>
         {!!pets?.length && (
           <div>
