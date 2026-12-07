@@ -432,5 +432,44 @@
       "draft": "Drafts",
       "closed": "Paused"
     }
+  },
+  "search": {
+    "title": "Find pet care in Cyprus",
+    "resultsOne": "1 result",
+    "resultsMany": "{n} results",
+    "none": "No listings match your search yet.",
+    "noneHint": "Try another service or area, or widen the price range.",
+    "service": "Service",
+    "anyService": "Any service",
+    "district": "District",
+    "anyDistrict": "All of Cyprus",
+    "area": "Area or village",
+    "areaPlaceholder": "e.g. Germasogeia",
+    "priceMin": "Min €",
+    "priceMax": "Max €",
+    "sort": "Sort",
+    "sortOptions": {
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "clear": "Clear filters",
+    "apply": "Search",
+    "filters": "Filters",
+    "showList": "List",
+    "showMap": "Map",
+    "searchArea": "Search this area",
+    "inMapArea": "Showing listings in the map area.",
+    "clearMapArea": "Show all of Cyprus",
+    "view": "View",
+    "feeNote": "Prices exclude the 7% service fee.",
+    "enquiry": "Enquiries"
+  },
+  "districts": {
+    "Nicosia": "Nicosia",
+    "Limassol": "Limassol",
+    "Larnaca": "Larnaca",
+    "Paphos": "Paphos",
+    "Famagusta": "Famagusta"
   }
 }

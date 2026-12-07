@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,6 +22,7 @@ export async function approveListing(form: FormData) {
   const supabase = await requireAdmin();
   const listingId = id.parse(form.get("listing_id"));
   await supabase.from("listings").update({ status: "published", rejection_reason: null }).eq("id", listingId).eq("status", "pending_review");
+  updateTag("listings"); // show it in search right away
   redirect(`/admin/listings?done=approved`);
 }
 
@@ -29,6 +31,7 @@ export async function rejectListing(form: FormData) {
   const listingId = id.parse(form.get("listing_id"));
   const reason = z.string().trim().min(3).max(1000).parse(form.get("reason"));
   await supabase.from("listings").update({ status: "rejected", rejection_reason: reason }).eq("id", listingId);
+  updateTag("listings");
   redirect(`/admin/listings?done=rejected`);
 }
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
@@ -11,6 +12,11 @@ export type ListingErrorKey = "generic" | "incomplete" | "invalid" | "outsideCyp
 export type ListingFormState = { ok?: boolean; error?: ListingErrorKey };
 
 const uuid = z.string().uuid();
+
+/** Search results are cached; refresh them when something visible in search changes. */
+function refreshSearch() {
+  updateTag("listings");
+}
 
 function localeOf(form: FormData): Locale {
   const l = String(form.get("locale") ?? "");
@@ -96,6 +102,7 @@ export async function saveDetails(_prev: ListingFormState, form: FormData): Prom
     .update({ ...rest, price_cents: price })
     .eq("id", own.listing.id);
   if (error) return { error: error.message.includes("Enquiry-only") ? "notAllowed" : "generic" };
+  refreshSearch();
   return { ok: true };
 }
 
@@ -114,6 +121,7 @@ export async function addPhoto(listingId: string, storagePath: string): Promise<
   const { error } = await own.supabase
     .from("listing_photos")
     .insert({ listing_id: listingId, storage_path: storagePath, position: count ?? 0 });
+  if (!error) refreshSearch();
   return error ? { error: "generic" } : { ok: true };
 }
 
@@ -129,6 +137,7 @@ export async function removePhoto(listingId: string, photoId: string): Promise<L
   if (!photo) return { error: "generic" };
   await own.supabase.storage.from("listing-photos").remove([photo.storage_path]);
   await own.supabase.from("listing_photos").delete().eq("id", photo.id);
+  refreshSearch();
   return { ok: true };
 }
 
@@ -145,6 +154,7 @@ export async function makeCoverPhoto(listingId: string, photoId: string): Promis
   await Promise.all(
     ordered.map((id, position) => own.supabase.from("listing_photos").update({ position }).eq("id", id)),
   );
+  refreshSearch();
   return { ok: true };
 }
 
@@ -174,6 +184,7 @@ export async function saveLocation(
     .from("listings")
     .update({ area, lat_public: roundForPublic(lat), lng_public: roundForPublic(lng) })
     .eq("id", listingId);
+  refreshSearch();
   return e1 || e2 ? { error: "generic" } : { ok: true };
 }
 
@@ -239,6 +250,7 @@ async function setStatus(form: FormData, from: string[], to: string) {
   const own = await ownListing(String(form.get("listing_id") ?? ""));
   if (own && from.includes(own.listing.status)) {
     await own.supabase.from("listings").update({ status: to }).eq("id", own.listing.id);
+    refreshSearch();
   }
   redirect(localePath(localeOf(form), `/dashboard/listings/${form.get("listing_id")}?step=verify`));
 }
