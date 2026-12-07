@@ -23,6 +23,8 @@ export default async function DashboardPage() {
   if (profile.role === "owner") redirect(href("/pets"));
 
   const supabase = await createClient();
+  const { data: stripeState } = await supabase.from("profiles").select("stripe_charges_enabled, stripe_payouts_enabled").eq("id", profile.id).single();
+  const stripeReady = !!stripeState?.stripe_charges_enabled && !!stripeState?.stripe_payouts_enabled;
   const { data: listings } = await supabase
     .from("listings")
     .select("id, title, service_type, price_cents, status, rejection_reason, listing_photos(storage_path, position)")
@@ -38,6 +40,18 @@ export default async function DashboardPage() {
         <Link href={href("/dashboard/listings/new")} className="rounded-full bg-navy px-5 py-2.5 font-bold text-white hover:bg-navy-700">
           + {t.dashboard.newListing}
         </Link>
+      </div>
+
+      {!stripeReady && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#635BFF]/10 p-4 ring-1 ring-[#635BFF]/30">
+          <p className="font-semibold text-navy">💳 {t.payouts.banner}</p>
+          <Link href={href("/dashboard/payouts")} className="rounded-full bg-[#635BFF] px-4 py-2 text-sm font-bold text-white">{t.payouts.bannerCta}</Link>
+        </div>
+      )}
+      <div className="flex flex-wrap gap-3 text-sm font-semibold">
+        <Link href={href("/bookings")} className="rounded-full bg-white px-4 py-2 text-navy ring-1 ring-cream-200 hover:bg-cream">📅 {t.nav.bookings}</Link>
+        <Link href={href("/inbox")} className="rounded-full bg-white px-4 py-2 text-navy ring-1 ring-cream-200 hover:bg-cream">💬 {t.nav.inbox}</Link>
+        <Link href={href("/dashboard/payouts")} className="rounded-full bg-white px-4 py-2 text-navy ring-1 ring-cream-200 hover:bg-cream">💳 {t.dashboard.payouts}</Link>
       </div>
 
       <h2 className="text-xl font-bold text-navy">{t.dashboard.myListings}</h2>

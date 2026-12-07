@@ -4,6 +4,7 @@ import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui";
+import { parseBookingNote } from "@/lib/bookings";
 
 // Depends on the logged-in user, so it renders on every request.
 export const instant = false;
@@ -63,7 +64,10 @@ export default async function InboxPage() {
                   <span className="block truncate text-xs text-muted">{i.about.replace("{title}", r.listing_title)}</span>
                   <span className={`block truncate text-sm ${r.unread ? "font-semibold text-ink" : "text-muted"}`}>
                     {r.last_sender_id === profile.id && `${i.you}: `}
-                    {r.last_message_preview ?? ""}
+                    {(() => {
+                      const note = parseBookingNote(r.last_message_preview ?? "");
+                      return note ? (t.booking.chat as Record<string, string>)[note.event] ?? "" : (r.last_message_preview ?? "");
+                    })()}
                   </span>
                 </span>
                 {r.unread > 0 && (

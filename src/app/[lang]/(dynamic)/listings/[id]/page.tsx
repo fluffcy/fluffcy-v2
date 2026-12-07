@@ -9,6 +9,7 @@ import { LISTING_COLUMNS, type Listing } from "@/lib/listings";
 import { ListingView } from "@/components/listings/ListingView";
 import { getCurrentProfile } from "@/lib/auth";
 import { startConversation } from "@/app/actions/messages";
+import { cyprusToday } from "@/lib/bookings";
 import { Alert } from "@/components/ui";
 
 // Public listings are visible to everyone; owners and admins can also preview unpublished ones.
@@ -40,10 +41,13 @@ export default async function ListingPage({ params, searchParams }: PageProps<"/
   if (!listing) notFound();
 
   const supabase = await createClient();
-  const [{ data: photos }, { data: exceptions }, { data: providerRows }] = await Promise.all([
+  const today = cyprusToday();
+  const until = new Date(Date.parse(`${today}T00:00:00Z`) + 200 * 86_400_000).toISOString().slice(0, 10);
+  const [{ data: photos }, { data: exceptions }, { data: providerRows }, { data: booked }] = await Promise.all([
     supabase.from("listing_photos").select("id, storage_path").eq("listing_id", id).order("position"),
-    supabase.from("listing_availability").select("date, status").eq("listing_id", id).gte("date", new Date().toISOString().slice(0, 10)),
+    supabase.from("listing_availability").select("date, status").eq("listing_id", id).gte("date", today),
     supabase.rpc("public_profile", { pid: listing.provider_id }),
+    supabase.rpc("listing_booked_days", { lid: id, from_date: today, to_date: until }),
   ]);
   const provider = providerRows?.[0] ?? null;
   const lp = t.listingPage;
@@ -74,9 +78,8 @@ export default async function ListingPage({ params, searchParams }: PageProps<"/
       {msgError === "unavailable" && <Alert kind="error">{t.inbox.errors.unavailable}</Alert>}
       {listing.booking_mode === "request_and_pay" ? (
         <>
-          <span aria-disabled className="block w-full cursor-not-allowed rounded-full bg-navy/50 px-5 py-3 text-center font-bold text-white">{lp.request}</span>
+          <Link href={href(`/listings/${id}/book`)} className="block w-full rounded-full bg-navy px-5 py-3 text-center font-bold text-white hover:bg-navy-700">{lp.request}</Link>
           {messageButton(false, lp.message.replace("{name}", name))}
-          <p className="text-center text-xs text-muted">{lp.comingSoon}</p>
         </>
       ) : (
         messageButton(true, lp.enquire)
@@ -98,7 +101,10 @@ export default async function ListingPage({ params, searchParams }: PageProps<"/
         listing={listing}
         photos={photos ?? []}
         provider={provider}
-        exceptions={(exceptions ?? []) as { date: string; status: "open" | "blocked" }[]}
+        exceptions={[
+          ...((exceptions ?? []) as { date: string; status: "open" | "blocked" }[]),
+          ...((booked ?? []) as string[]).map((date) => ({ date, status: "blocked" as const })), // fully booked
+        ]}
         sidebar={sidebar}
       />
     </div>

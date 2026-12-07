@@ -49,12 +49,15 @@ export function PetForm({
   locale,
   pet,
   cancelHref,
+  next,
 }: {
   t: Dictionary["pets"];
   errors: Dictionary["auth"]["errors"];
   locale: string;
   pet?: PetValues;
   cancelHref: string;
+  /** Where to go after saving (e.g. back to a booking request) */
+  next?: string;
 }) {
   const [state, action] = useActionState(savePet, initial);
   const v = state.values ?? pet ?? { name: "", species: "dog", breed: "", birth_year: "", size: "", notes: "" };
@@ -62,6 +65,7 @@ export function PetForm({
     <form action={action} className="space-y-5">
       <input type="hidden" name="locale" value={locale} />
       {pet?.id && <input type="hidden" name="pet_id" value={pet.id} />}
+      {next && <input type="hidden" name="next" value={next} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t.name}>
           <Input name="name" required maxLength={60} defaultValue={v.name} />

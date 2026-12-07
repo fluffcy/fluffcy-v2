@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { onNewMessage } from "@/lib/realtime";
+import { parseBookingNote } from "@/lib/bookings";
 import { markRead, sendMessage, type ChatMessage, type MessageErrorKey } from "@/app/actions/messages";
 import { inputClass } from "@/components/ui";
 
@@ -14,6 +16,10 @@ export type ThreadLabels = {
   yesterday: string;
   intro: string;
   errors: Record<MessageErrorKey, string>;
+  /** Booking updates posted in the chat ("booking:<event>:<id>") */
+  bookingEvents: Record<string, string>;
+  viewBooking: string;
+  bookingHref: string; // e.g. "/bookings/"
 };
 
 function dayLabel(iso: string, locale: string, l: ThreadLabels) {
@@ -92,7 +98,21 @@ export function Thread({
             <div key={m.id}>
               {showDay && <p className="my-3 text-center text-xs font-semibold text-muted">{day}</p>}
               {m.kind === "system" ? (
-                <p className="mx-auto max-w-md rounded-xl bg-cream px-3 py-2 text-center text-xs text-navy">{m.body}</p>
+                (() => {
+                  const note = parseBookingNote(m.body);
+                  return (
+                    <p className="mx-auto max-w-md rounded-xl bg-cream px-3 py-2 text-center text-xs text-navy">
+                      {note ? labels.bookingEvents[note.event] ?? note.event : m.body}
+                      {note && (
+                        <>
+                          {" · "}
+                          <Link href={`${labels.bookingHref}${note.bookingId}`} className="font-bold underline">{labels.viewBooking}</Link>
+                        </>
+                      )}
+                      <span className="ml-1 text-muted">{time(m.created_at)}</span>
+                    </p>
+                  );
+                })()
               ) : (
                 <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div className={`max-w-[80%] rounded-2xl px-4 py-2 ${mine ? "rounded-br-sm bg-navy text-white" : "rounded-bl-sm bg-mint-100 text-ink"}`}>

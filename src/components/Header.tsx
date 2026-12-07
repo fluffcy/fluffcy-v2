@@ -60,6 +60,7 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
         profile.role === "owner"
           ? { href: href("/pets"), label: t.nav.myPets }
           : { href: href("/dashboard"), label: t.nav.dashboard },
+        { href: href("/bookings"), label: t.nav.bookings },
         { href: href("/account"), label: t.nav.account },
         ...(profile.is_admin ? [{ href: "/admin", label: t.nav.admin }] : []),
       ]

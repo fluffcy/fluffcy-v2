@@ -76,7 +76,8 @@ export async function savePet(_prev: FormState, form: FormData): Promise<FormSta
     : await supabase.from("pets").insert({ ...parsed.data, owner_id: id });
   if (error) return { error: "generic", values };
 
-  redirect(localePath(localeOf(form), "/pets"));
+  const next = String(form.get("next") ?? "");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : localePath(localeOf(form), "/pets"));
 }
 
 export async function deletePet(form: FormData) {

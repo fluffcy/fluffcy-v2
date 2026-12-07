@@ -53,6 +53,7 @@ export default async function ConversationPage({ params }: PageProps<"/[lang]/in
         labels={{
           placeholder: i.placeholder, send: i.send, sending: i.sending, you: i.you,
           today: i.today, yesterday: i.yesterday, intro: i.intro, errors: i.errors,
+          bookingEvents: t.booking.chat, viewBooking: t.booking.chat.view, bookingHref: href("/bookings/"),
         }}
       />
     </div>

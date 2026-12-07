@@ -16,7 +16,8 @@
     "account": "Account",
     "logout": "Log out",
     "admin": "Admin",
-    "inbox": "Inbox"
+    "inbox": "Inbox",
+    "bookings": "Bookings"
   },
   "footer": {
     "tagline": "Trusted pet care across Cyprus.",
@@ -253,7 +254,8 @@
     "edit": "Edit",
     "view": "View",
     "pendingNote": "Our team is reviewing this listing. You'll be able to accept bookings once it's live.",
-    "rejectedNote": "Please update your listing and submit it again. Note from our team:"
+    "rejectedNote": "Please update your listing and submit it again. Note from our team:",
+    "payouts": "Payouts"
   },
   "units": {
     "visit": "per visit",
@@ -495,5 +497,117 @@
       "unavailable": "This listing isn't available for messages right now.",
       "ownListing": "This is your own listing."
     }
+  },
+  "booking": {
+    "requestTitle": "Request a booking",
+    "with": "with {name}",
+    "dates": "Dates",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "checkIn": "Drop-off",
+    "checkOut": "Pick-up",
+    "perDay": "How many {unit} per day?",
+    "pets": "Which pets?",
+    "noPets": "Add your pet first so the carer knows who they'll look after.",
+    "addPet": "Add a pet",
+    "note": "Message for {name}",
+    "notePlaceholder": "Routines, feeding, keys, anything useful…",
+    "priceTitle": "Price",
+    "subtotal": "{qty} × {price}",
+    "serviceFee": "Fluffcy service fee ({pct}%)",
+    "total": "Total",
+    "payNote": "You won't pay anything now. You'll pay securely online once {name} accepts.",
+    "send": "Send request",
+    "unavailableDays": "Unavailable dates are crossed out on the calendar.",
+    "errors": {
+      "generic": "Couldn't send the request. Please try again.",
+      "dates": "Please choose valid dates.",
+      "unavailable": "Some of these dates aren't available. Please pick other dates.",
+      "pets": "Please choose at least one pet.",
+      "own": "You can't book your own listing.",
+      "enquiry": "This listing takes enquiries only — send a message instead.",
+      "stripe": "Connect your Stripe account before accepting bookings.",
+      "notAllowed": "This action isn't possible any more.",
+      "payment": "Payment couldn't be started. Please try again."
+    },
+    "listTitle": "Bookings",
+    "asOwner": "My bookings",
+    "asProvider": "Requests for me",
+    "none": "No bookings yet.",
+    "view": "View",
+    "status": {
+      "requested": "Waiting for reply",
+      "declined": "Declined",
+      "expired": "Expired",
+      "accepted": "Accepted — waiting for payment",
+      "paid": "Confirmed",
+      "cancelled": "Cancelled",
+      "completed": "Completed",
+      "refunded": "Refunded"
+    },
+    "explain": {
+      "requested_owner": "{name} has until {time} to reply.",
+      "requested_provider": "Please accept or decline by {time}.",
+      "accepted_owner": "{name} accepted! Pay by {time} to confirm the booking.",
+      "accepted_provider": "Waiting for the owner to pay (until {time}).",
+      "paid_owner": "Your booking is confirmed. 🎉",
+      "paid_provider": "Confirmed and paid. You'll receive {payout} 24 hours after the booking ends.",
+      "completed": "This booking is finished.",
+      "declined": "This request was declined.",
+      "expired": "This request expired without an answer or payment.",
+      "cancelled": "This booking was cancelled.",
+      "refunded": "This booking was refunded."
+    },
+    "details": "Details",
+    "service": "Service",
+    "when": "When",
+    "quantity": "Quantity",
+    "petsTitle": "Pets",
+    "noteTitle": "Message",
+    "yourPayout": "You receive",
+    "declineReason": "Reason (optional, the owner will see it)",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancel": "Cancel request",
+    "cancelConfirm": "Cancel this booking request?",
+    "pay": "Pay {amount} securely",
+    "conversation": "Open conversation",
+    "contact": "Contact",
+    "phone": "Phone",
+    "paidThanks": "Payment received — thank you! Your booking is confirmed.",
+    "connectFirst": "Connect Stripe to accept",
+    "nights": "{n} nights",
+    "days": "{n} days",
+    "chat": {
+      "requested": "📅 Booking request sent",
+      "accepted": "✅ Booking accepted — waiting for payment",
+      "declined": "❌ Booking request declined",
+      "cancelled": "Booking cancelled",
+      "paid": "💳 Paid — booking confirmed",
+      "expired": "⌛ Booking request expired",
+      "completed": "🏁 Booking completed",
+      "refunded": "↩️ Booking refunded",
+      "view": "View booking"
+    }
+  },
+  "payouts": {
+    "title": "Payouts",
+    "intro": "Fluffcy uses Stripe to send your earnings to your bank account. Connect once (takes about 3 minutes); you'll need your ID and bank details (IBAN).",
+    "connect": "Connect with Stripe",
+    "continue": "Continue Stripe setup",
+    "dashboard": "Open Stripe dashboard",
+    "ready": "✅ Connected — you can accept bookings and receive payouts.",
+    "pending": "Stripe is still checking your details. This usually takes a few minutes.",
+    "notConfigured": "Payments aren't switched on yet on this test site.",
+    "banner": "Connect Stripe so you can accept paid bookings.",
+    "bannerCta": "Set up payouts"
+  },
+  "unitsPlural": {
+    "visit": "visits",
+    "walk": "walks",
+    "session": "sessions",
+    "night": "nights",
+    "trip": "trips",
+    "consultation": "consultations"
   }
 }
