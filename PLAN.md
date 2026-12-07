@@ -2,7 +2,7 @@
 
 Replace the Sharetribe marketplace at fluffcy.com with our own app, built alongside it in December and switched over before the January renewal.
 
-**Status: APPROVED 2026-12-05 — building M1.** Answers to the questions are recorded in section 9.
+**Status: APPROVED 2026-12-05.** Progress: M1 ✅ · M2 ✅ · M3 ✅ (2026-12-07) · next: M4 search & map. Answers to the questions are recorded in section 9.
 
 ---
 

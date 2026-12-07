@@ -245,6 +245,192 @@
     "verified": "🎉 Your email is verified and you're logged in. Welcome to Fluffcy!",
     "listingSoonTitle": "Your listing form is on its way",
     "listingSoonText": "Very soon you'll create your listing here: service, description, price, photos, area and availability. We'll let you know as soon as it's ready.",
-    "goAccount": "View your account"
+    "goAccount": "View your account",
+    "myListings": "My listings",
+    "noListings": "You don't have any listings yet.",
+    "newListing": "Create a listing",
+    "edit": "Edit",
+    "view": "View",
+    "pendingNote": "Our team is reviewing this listing. You'll be able to accept bookings once it's live.",
+    "rejectedNote": "Please update your listing and submit it again. Note from our team:"
+  },
+  "units": {
+    "visit": "per visit",
+    "walk": "per walk",
+    "session": "per session",
+    "night": "per night",
+    "trip": "per trip",
+    "consultation": "per consultation"
+  },
+  "weekdays": {
+    "short": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "long": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ]
+  },
+  "status": {
+    "draft": "Draft",
+    "pending_review": "Waiting for approval",
+    "published": "Live",
+    "rejected": "Needs changes",
+    "closed": "Paused"
+  },
+  "listingForm": {
+    "chooseService": "What service do you offer?",
+    "titleLabel": "Listing title",
+    "titleHint": "e.g. \"Loving dog walks in Limassol\"",
+    "create": "Continue",
+    "steps": {
+      "details": "Details",
+      "photos": "Photos",
+      "location": "Location",
+      "availability": "Availability",
+      "verify": "ID & submit"
+    },
+    "description": "Description",
+    "descriptionHint": "Tell owners about yourself, your experience and what's included. At least 50 characters.",
+    "price": "Price (€)",
+    "priceHint": "What you receive {unit}. Owners pay a 7% service fee on top.",
+    "qualifications": "Qualifications & certificates",
+    "qualificationsHint": "First aid, training courses, licences, years of experience…",
+    "bookingMode": "How do owners book you?",
+    "bookingModes": {
+      "request_and_pay": {
+        "name": "Bookings with online payment",
+        "text": "Owners request a date, you accept, they pay online."
+      },
+      "enquiry_only": {
+        "name": "Enquiries only",
+        "text": "Owners message you; no online payment."
+      }
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "next": "Next",
+    "back": "Back to my listings",
+    "photosIntro": "Add at least one photo. The first photo is your cover image. Clear, bright photos get more bookings.",
+    "addPhotos": "Add photos",
+    "uploading": "Uploading…",
+    "makeCover": "Make cover",
+    "remove": "Remove",
+    "cover": "Cover",
+    "maxPhotos": "You can add up to 10 photos.",
+    "photoError": "Couldn't upload that photo. Please try a JPG or PNG under 5 MB.",
+    "locationIntro": "Where do you offer this service? Owners only see your area and an approximate circle on the map — never your exact address.",
+    "addressSearch": "Search your address",
+    "addressPlaceholder": "Street, area or town in Cyprus",
+    "search": "Search",
+    "noResults": "No places found in Cyprus. Try a town or area name.",
+    "dragHint": "Drag the pin or click the map to adjust.",
+    "areaLabel": "Area shown to owners",
+    "areaHint": "e.g. Germasogeia, Limassol",
+    "availabilityIntro": "Choose the days you usually work, then tap dates on the calendar to block holidays or open extra days.",
+    "usualDays": "Days you usually work",
+    "capacity": "Bookings per day",
+    "capacityHint": "How many separate bookings you can take on one day.",
+    "legendOpen": "Available",
+    "legendBlocked": "Not available",
+    "legendPast": "Past",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "idTitle": "Verify your identity",
+    "idText": "Upload a photo of your ID card or passport. Only Fluffcy admins can see it — it is never shown on your listing.",
+    "idUpload": "Upload ID document",
+    "idStatus": {
+      "none": "Not uploaded yet",
+      "submitted": "Uploaded — our team will check it",
+      "verified": "Verified ✓",
+      "rejected": "Rejected — please upload a clearer photo"
+    },
+    "submitTitle": "Submit for review",
+    "submitText": "When everything below is ready, send your listing to our team. We usually review within a day.",
+    "checklist": {
+      "title": "Title",
+      "description": "Description (50+ characters)",
+      "price": "Price",
+      "photos": "At least one photo",
+      "location": "Location",
+      "id": "ID document uploaded"
+    },
+    "submit": "Submit for review",
+    "submitted": "Submitted! We'll review your listing soon.",
+    "withdraw": "Withdraw from review",
+    "pause": "Pause listing",
+    "resume": "Make live again",
+    "delete": "Delete draft",
+    "deleteConfirm": "Delete this listing? This can't be undone.",
+    "lockedPending": "This listing is waiting for approval. Withdraw it from review to make changes.",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "incomplete": "Please complete all the items in the checklist first.",
+      "invalid": "Please check the highlighted fields.",
+      "outsideCyprus": "Please choose a location in Cyprus.",
+      "notAllowed": "This service isn't available for your account type."
+    }
+  },
+  "listingPage": {
+    "from": "from",
+    "by": "Offered by {name}",
+    "memberSince": "Member since {year}",
+    "about": "About this service",
+    "qualifications": "Qualifications",
+    "location": "Location",
+    "locationNote": "Exact address shared after booking.",
+    "availability": "Availability",
+    "request": "Request a booking",
+    "message": "Message {name}",
+    "enquire": "Send an enquiry",
+    "comingSoon": "Booking and messaging open very soon.",
+    "preview": "Preview — this listing is not public yet.",
+    "feeNote": "+ 7% service fee"
+  },
+  "admin": {
+    "title": "Admin",
+    "nav": {
+      "overview": "Overview",
+      "listings": "Listings to approve",
+      "allListings": "All listings",
+      "idDocs": "ID documents"
+    },
+    "pendingCount": "Listings waiting for approval",
+    "idCount": "ID documents to check",
+    "usersCount": "Users",
+    "noPending": "Nothing to approve right now. 🎉",
+    "provider": "Provider",
+    "submitted": "Submitted",
+    "open": "Review",
+    "approve": "Approve & publish",
+    "reject": "Send back for changes",
+    "rejectReason": "What needs to change? (the carer will see this)",
+    "contact": "Contact",
+    "idDoc": "ID document",
+    "viewId": "View ID (link valid 5 minutes)",
+    "noIdDoc": "No ID uploaded",
+    "markVerified": "Mark verified",
+    "markRejected": "Reject ID",
+    "approved": "Listing approved and published.",
+    "rejected": "Listing sent back for changes.",
+    "exactAddress": "Exact address (private)",
+    "filter": {
+      "pending_review": "Waiting",
+      "published": "Live",
+      "rejected": "Needs changes",
+      "draft": "Drafts",
+      "closed": "Paused"
+    }
   }
 }

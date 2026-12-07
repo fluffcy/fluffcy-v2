@@ -1,0 +1,28 @@
+import Link from "next/link";
+import type { Dictionary } from "@/i18n/dictionaries";
+
+export function AdminNav({ t, current }: { t: Dictionary["admin"]; current: "overview" | "listings" | "idDocs" }) {
+  const items = [
+    { key: "overview", href: "/admin", label: t.nav.overview },
+    { key: "listings", href: "/admin/listings", label: t.nav.listings },
+    { key: "idDocs", href: "/admin/id-documents", label: t.nav.idDocs },
+  ] as const;
+  return (
+    <nav className="-mx-4 mb-8 overflow-x-auto px-4">
+      <ul className="flex min-w-max gap-2">
+        {items.map((i) => (
+          <li key={i.key}>
+            <Link
+              href={i.href}
+              className={`block rounded-full px-4 py-2 text-sm font-semibold ${
+                current === i.key ? "bg-navy text-white" : "bg-white text-navy ring-1 ring-cream-200 hover:bg-cream"
+              }`}
+            >
+              {i.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
