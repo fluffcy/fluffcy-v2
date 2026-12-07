@@ -10,7 +10,12 @@
     "becomeCarer": "Become a carer",
     "login": "Log in",
     "signup": "Sign up",
-    "menu": "Menu"
+    "menu": "Menu",
+    "dashboard": "Dashboard",
+    "myPets": "My pets",
+    "account": "Account",
+    "logout": "Log out",
+    "admin": "Admin"
   },
   "footer": {
     "tagline": "Trusted pet care across Cyprus.",
@@ -21,12 +26,30 @@
     "rights": "All rights reserved."
   },
   "services": {
-    "pet_sitting": { "name": "Pet sitting", "short": "A carer visits or stays with your pet at home." },
-    "dog_walking": { "name": "Dog walking", "short": "Regular walks while you're at work or away." },
-    "grooming": { "name": "Grooming", "short": "Baths, haircuts, nails and more." },
-    "boarding": { "name": "Boarding", "short": "Your pet stays at the carer's home." },
-    "pet_taxi": { "name": "Pet taxi & relocation", "short": "Safe transport to the vet, airport or a new home." },
-    "vet_services": { "name": "Vet services", "short": "Clinics and vets for check-ups and care." }
+    "pet_sitting": {
+      "name": "Pet sitting",
+      "short": "A carer visits or stays with your pet at home."
+    },
+    "dog_walking": {
+      "name": "Dog walking",
+      "short": "Regular walks while you're at work or away."
+    },
+    "grooming": {
+      "name": "Grooming",
+      "short": "Baths, haircuts, nails and more."
+    },
+    "boarding": {
+      "name": "Boarding",
+      "short": "Your pet stays at the carer's home."
+    },
+    "pet_taxi": {
+      "name": "Pet taxi & relocation",
+      "short": "Safe transport to the vet, airport or a new home."
+    },
+    "vet_services": {
+      "name": "Vet services",
+      "short": "Clinics and vets for check-ups and care."
+    }
   },
   "home": {
     "heroTitle": "Loving pet care, right here in Cyprus",
@@ -53,17 +76,41 @@
     "intro": "Fluffcy connects pet owners in Cyprus with trusted local carers and vets.",
     "ownersTitle": "For pet owners",
     "owners": [
-      { "title": "Search", "text": "Find carers near you by service, location and price on the map." },
-      { "title": "Message & request", "text": "Ask questions, then send a booking request with your dates and pets." },
-      { "title": "Pay securely", "text": "Once the carer accepts, pay online. A 7% service fee keeps Fluffcy running." },
-      { "title": "Relax & review", "text": "Enjoy peace of mind, then leave a review to help other owners." }
+      {
+        "title": "Search",
+        "text": "Find carers near you by service, location and price on the map."
+      },
+      {
+        "title": "Message & request",
+        "text": "Ask questions, then send a booking request with your dates and pets."
+      },
+      {
+        "title": "Pay securely",
+        "text": "Once the carer accepts, pay online. A 7% service fee keeps Fluffcy running."
+      },
+      {
+        "title": "Relax & review",
+        "text": "Enjoy peace of mind, then leave a review to help other owners."
+      }
     ],
     "carersTitle": "For carers and vets",
     "carers": [
-      { "title": "Create your listing", "text": "Describe your service, add photos, your area, price and availability." },
-      { "title": "Get approved", "text": "Our team reviews your listing and ID, usually within a day." },
-      { "title": "Accept bookings", "text": "Connect your bank account with Stripe and accept the requests that suit you." },
-      { "title": "Get paid", "text": "You keep 100% of your price — it's sent to your bank after the booking ends." }
+      {
+        "title": "Create your listing",
+        "text": "Describe your service, add photos, your area, price and availability."
+      },
+      {
+        "title": "Get approved",
+        "text": "Our team reviews your listing and ID, usually within a day."
+      },
+      {
+        "title": "Accept bookings",
+        "text": "Connect your bank account with Stripe and accept the requests that suit you."
+      },
+      {
+        "title": "Get paid",
+        "text": "You keep 100% of your price — it's sent to your bank after the booking ends."
+      }
     ],
     "cta": "Find pet care"
   },
@@ -83,5 +130,117 @@
     "title": "Page not found",
     "text": "Sorry, we couldn't find that page.",
     "back": "Back to home"
+  },
+  "auth": {
+    "signupTitle": "Create your Fluffcy account",
+    "signupSubtitle": "Free to join. Choose how you'll use Fluffcy.",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Log in to your Fluffcy account.",
+    "accountType": "I am a…",
+    "roles": {
+      "owner": {
+        "name": "Pet owner",
+        "text": "I'm looking for care for my pets."
+      },
+      "carer": {
+        "name": "Pet carer",
+        "text": "I offer pet sitting, walking, grooming, boarding or pet taxi."
+      },
+      "vet": {
+        "name": "Vet / Clinic",
+        "text": "I offer veterinary services."
+      }
+    },
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "phoneHint": "So carers/owners can reach you once a booking is confirmed.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "newPassword": "New password",
+    "acceptTerms": "I agree to the {terms} and {privacy}.",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "signupButton": "Create account",
+    "loginButton": "Log in",
+    "haveAccount": "Already have an account?",
+    "noAccount": "New to Fluffcy?",
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotText": "Enter your email and we'll send you a link to choose a new password.",
+    "forgotButton": "Send reset link",
+    "forgotSent": "If an account exists for that email, a reset link is on its way. Check your inbox (and spam folder).",
+    "resetTitle": "Choose a new password",
+    "resetButton": "Save new password",
+    "resetDone": "Your password has been changed.",
+    "checkEmailTitle": "Check your email",
+    "checkEmailText": "We sent a verification link to {email}. Click it to activate your account.",
+    "checkEmailHint": "Can't find it? Check your spam folder, or send it again.",
+    "resend": "Resend verification email",
+    "resent": "Sent! Check your inbox.",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "invalidCredentials": "Wrong email or password.",
+      "emailNotConfirmed": "Please verify your email first — check your inbox for the link.",
+      "emailTaken": "An account with this email already exists. Try logging in.",
+      "weakPassword": "Password must be at least 8 characters.",
+      "rateLimited": "Too many attempts. Please wait a minute and try again.",
+      "linkInvalid": "That link has expired or was already used. Please request a new one.",
+      "required": "Please fill in all required fields.",
+      "invalidEmail": "Please enter a valid email address.",
+      "acceptTerms": "Please accept the terms to continue.",
+      "suspended": "This account has been suspended. Please contact Fluffcy."
+    }
+  },
+  "account": {
+    "title": "Your account",
+    "profile": "Profile details",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "emailLabel": "Email",
+    "roleLabel": "Account type",
+    "changePassword": "Change password",
+    "passwordSaved": "Password updated."
+  },
+  "pets": {
+    "title": "My pets",
+    "welcome": "Welcome to Fluffcy! Add your pets so carers know who they'll be looking after.",
+    "empty": "You haven't added any pets yet.",
+    "add": "Add a pet",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this pet?",
+    "save": "Save pet",
+    "cancel": "Cancel",
+    "newTitle": "Add a pet",
+    "editTitle": "Edit pet",
+    "name": "Name",
+    "species": "Type",
+    "breed": "Breed",
+    "birthYear": "Year of birth",
+    "size": "Size",
+    "notes": "Notes for carers",
+    "notesHint": "Medication, allergies, temperament, routines…",
+    "optional": "optional",
+    "speciesOptions": {
+      "dog": "Dog",
+      "cat": "Cat",
+      "bird": "Bird",
+      "rabbit": "Rabbit",
+      "other": "Other"
+    },
+    "sizeOptions": {
+      "small": "Small (under 10 kg)",
+      "medium": "Medium (10–25 kg)",
+      "large": "Large (over 25 kg)"
+    },
+    "born": "born {year}"
+  },
+  "dashboard": {
+    "title": "Your dashboard",
+    "hello": "Hi {name}!",
+    "createListingTitle": "Create your listing",
+    "createListingText": "Tell pet owners about your service, set your price and availability, and submit it for review. Listings are built in the next step of the new Fluffcy.",
+    "createListingSoon": "Listing creation is coming very soon."
   }
 }

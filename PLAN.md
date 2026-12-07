@@ -224,7 +224,7 @@ Production Supabase project, Stripe **live** keys + live webhook, Brevo sender d
 | When | What | Where it goes |
 |---|---|---|
 | M1 | GitHub account + empty private repo; Render account | — |
-| M2 | Supabase dev: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | `.env.local` + Render |
+| M2 | Supabase dev: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (public), `SUPABASE_SECRET_KEY` (secret) | `.env.local` + Render |
 | M2 | Brevo SMTP login + SMTP key | Supabase dashboard (Auth → SMTP) |
 | M6 | `STRIPE_SECRET_KEY` (test), `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (test), `STRIPE_WEBHOOK_SECRET` | `.env.local` + Render |
 | M6 | `BREVO_API_KEY`, `CRON_SECRET` | `.env.local` + Render |

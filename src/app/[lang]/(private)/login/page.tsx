@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { getI18n } from "@/i18n/dictionaries";
+import { AuthShell } from "@/components/AuthShell";
+import { LoginForm } from "@/components/forms/AuthForms";
+import { safeNext } from "@/lib/auth";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.nav.login };
+}
+
+export default async function LoginPage({ searchParams }: PageProps<"/[lang]/login">) {
+  const { t, locale, href } = await getI18n();
+  const sp = await searchParams;
+  return (
+    <AuthShell title={t.auth.loginTitle} subtitle={t.auth.loginSubtitle}>
+      <LoginForm
+        t={t.auth}
+        locale={locale}
+        next={safeNext(sp.next) ?? undefined}
+        linkError={sp.error === "link"}
+        links={{ forgot: href("/forgot-password"), signup: href("/signup") }}
+      />
+    </AuthShell>
+  );
+}
