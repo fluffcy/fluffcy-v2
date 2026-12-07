@@ -7,6 +7,8 @@ import { getI18n } from "@/i18n/dictionaries";
 import { createClient } from "@/lib/supabase/server";
 import { LISTING_COLUMNS, type Listing } from "@/lib/listings";
 import { ListingView } from "@/components/listings/ListingView";
+import { getCurrentProfile } from "@/lib/auth";
+import { startConversation } from "@/app/actions/messages";
 import { Alert } from "@/components/ui";
 
 // Public listings are visible to everyone; owners and admins can also preview unpublished ones.
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/listings/[
   };
 }
 
-export default async function ListingPage({ params }: PageProps<"/[lang]/listings/[id]">) {
+export default async function ListingPage({ params, searchParams }: PageProps<"/[lang]/listings/[id]">) {
   const { id } = await params;
   const { t, locale, href } = await getI18n();
   const listing = await loadListing(id);
@@ -47,18 +49,38 @@ export default async function ListingPage({ params }: PageProps<"/[lang]/listing
   const lp = t.listingPage;
   const name = provider?.first_name ?? "";
 
-  // Booking & messaging arrive in M5/M6 — for now the buttons explain that.
-  const sidebar = (
+  const viewer = await getCurrentProfile();
+  const isOwnListing = viewer?.id === listing.provider_id;
+  const msgError = (await searchParams).msg;
+
+  // "Message" opens (or starts) a conversation. Booking requests arrive in M6.
+  const messageButton = (primary: boolean, label: string) => (
+    <form action={startConversation}>
+      <input type="hidden" name="listing_id" value={id} />
+      <input type="hidden" name="locale" value={locale} />
+      <button
+        className={
+          primary
+            ? "block w-full rounded-full bg-navy px-5 py-3 text-center font-bold text-white hover:bg-navy-700"
+            : "block w-full rounded-full border-2 border-navy px-5 py-2.5 text-center font-bold text-navy hover:bg-cream"
+        }
+      >
+        {label}
+      </button>
+    </form>
+  );
+  const sidebar = isOwnListing ? null : listing.status !== "published" ? null : (
     <div className="space-y-3">
+      {msgError === "unavailable" && <Alert kind="error">{t.inbox.errors.unavailable}</Alert>}
       {listing.booking_mode === "request_and_pay" ? (
-        <span aria-disabled className="block w-full cursor-not-allowed rounded-full bg-navy/60 px-5 py-3 text-center font-bold text-white">{lp.request}</span>
+        <>
+          <span aria-disabled className="block w-full cursor-not-allowed rounded-full bg-navy/50 px-5 py-3 text-center font-bold text-white">{lp.request}</span>
+          {messageButton(false, lp.message.replace("{name}", name))}
+          <p className="text-center text-xs text-muted">{lp.comingSoon}</p>
+        </>
       ) : (
-        <span aria-disabled className="block w-full cursor-not-allowed rounded-full bg-navy/60 px-5 py-3 text-center font-bold text-white">{lp.enquire}</span>
+        messageButton(true, lp.enquire)
       )}
-      <span aria-disabled className="block w-full cursor-not-allowed rounded-full border-2 border-navy/40 px-5 py-2.5 text-center font-bold text-navy/60">
-        {lp.message.replace("{name}", name)}
-      </span>
-      <p className="text-center text-xs text-muted">{lp.comingSoon}</p>
     </div>
   );
 

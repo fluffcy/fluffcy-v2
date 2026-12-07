@@ -5,6 +5,8 @@ import { getCurrentProfile } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { InboxLink } from "./messages/InboxLink";
+import { createClient } from "@/lib/supabase/server";
 
 type NavLink = { href: string; label: string };
 
@@ -44,6 +46,14 @@ export async function Header() {
 async function HeaderActions({ links }: { links: NavLink[] }) {
   const { t, href, locale } = await getI18n();
   const profile = await getCurrentProfile();
+  let unread = 0;
+  if (profile) {
+    const supabase = await createClient();
+    const { data } = await supabase.rpc("unread_total");
+    unread = typeof data === "number" ? data : 0;
+  }
+  const inbox = (className: string) =>
+    profile ? <InboxLink href={href("/inbox")} label={t.nav.inbox} initial={unread} className={className} /> : null;
 
   const userLinks: NavLink[] = profile
     ? [
@@ -67,6 +77,7 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
       <div className="hidden items-center gap-2 md:flex">
         {profile ? (
           <>
+            {inbox("rounded-full px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-200")}
             {userLinks.map((l) => (
               <Link key={l.href} href={l.href} className="rounded-full px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-200">
                 {l.label}
@@ -86,6 +97,9 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
         )}
       </div>
 
+      {/* Phone: Inbox (with badge) stays visible next to the menu */}
+      <div className="flex items-center gap-2 md:hidden">
+        {inbox("rounded-full px-3 py-2 text-sm font-semibold text-navy")}
       {/* Mobile menu (works without JavaScript; closes itself after a tap) */}
       <MobileMenu label={t.nav.menu}>
           {[...links, ...userLinks].map((l) => (
@@ -107,6 +121,7 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
             </>
           )}
       </MobileMenu>
+      </div>
     </>
   );
 }

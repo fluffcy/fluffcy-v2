@@ -15,7 +15,8 @@
     "myPets": "My pets",
     "account": "Account",
     "logout": "Log out",
-    "admin": "Admin"
+    "admin": "Admin",
+    "inbox": "Inbox"
   },
   "footer": {
     "tagline": "Trusted pet care across Cyprus.",
@@ -394,7 +395,7 @@
     "request": "Request a booking",
     "message": "Message {name}",
     "enquire": "Send an enquiry",
-    "comingSoon": "Booking and messaging open very soon.",
+    "comingSoon": "Online booking opens very soon — message the carer in the meantime.",
     "preview": "Preview — this listing is not public yet.",
     "feeNote": "+ 7% service fee"
   },
@@ -471,5 +472,28 @@
     "Larnaca": "Larnaca",
     "Paphos": "Paphos",
     "Famagusta": "Famagusta"
+  },
+  "inbox": {
+    "title": "Inbox",
+    "empty": "No messages yet.",
+    "emptyHint": "Find a carer and tap “Message” to start a conversation.",
+    "findCare": "Find pet care",
+    "about": "About: {title}",
+    "you": "You",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "sending": "Sending…",
+    "back": "All messages",
+    "intro": "Say hello and ask anything — dates, your pets, routines. Keep payments on Fluffcy so you're protected.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "unread": "{n} new",
+    "viewListing": "View listing",
+    "errors": {
+      "generic": "Message not sent. Please try again.",
+      "tooMany": "You're sending messages very fast — please wait a moment.",
+      "unavailable": "This listing isn't available for messages right now.",
+      "ownListing": "This is your own listing."
+    }
   }
 }
