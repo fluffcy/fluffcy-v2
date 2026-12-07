@@ -4,6 +4,7 @@ import { getI18n } from "@/i18n/dictionaries";
 import { getCurrentProfile } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 
 type NavLink = { href: string; label: string };
 
@@ -84,12 +85,8 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
         )}
       </div>
 
-      {/* Mobile menu (works without JavaScript) */}
-      <details className="group relative md:hidden">
-        <summary className="flex cursor-pointer list-none items-center rounded-full border border-navy/20 px-3 py-2 text-sm font-semibold text-navy [&::-webkit-details-marker]:hidden">
-          {t.nav.menu}
-        </summary>
-        <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-cream-200 bg-white p-2 shadow-lg">
+      {/* Mobile menu (works without JavaScript; closes itself after a tap) */}
+      <MobileMenu label={t.nav.menu}>
           {[...links, ...userLinks].map((l) => (
             <Link key={l.href} href={l.href} className="block rounded-xl px-3 py-2 font-semibold text-navy hover:bg-cream">
               {l.label}
@@ -108,8 +105,7 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
               </Link>
             </>
           )}
-        </div>
-      </details>
+      </MobileMenu>
     </>
   );
 }

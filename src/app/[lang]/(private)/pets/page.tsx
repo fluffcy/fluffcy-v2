@@ -4,7 +4,10 @@ import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { deletePet } from "@/app/actions/account";
-import { Alert, Card } from "@/components/ui";
+import { Alert, Card, ConfirmButton } from "@/components/ui";
+
+// Depends on the logged-in user / URL, so it renders on every request.
+export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -68,7 +71,7 @@ export default async function PetsPage({ searchParams }: PageProps<"/[lang]/pets
                   <form action={deletePet}>
                     <input type="hidden" name="pet_id" value={p.id} />
                     <input type="hidden" name="locale" value={locale} />
-                    <button type="submit" className="text-red-700 underline">{t.pets.delete}</button>
+                    <ConfirmButton message={t.pets.deleteConfirm} className="text-red-700 underline">{t.pets.delete}</ConfirmButton>
                   </form>
                 </div>
               </Card>

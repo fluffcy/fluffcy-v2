@@ -46,6 +46,21 @@ export function SubmitButton({ children, className = "" }: { children: ReactNode
   );
 }
 
+/** Submit button that asks "Are you sure?" first (for deletes). */
+export function ConfirmButton({ message, children, className = "" }: { message: string; children: ReactNode; className?: string }) {
+  return (
+    <button
+      type="submit"
+      className={className}
+      onClick={(e) => {
+        if (!window.confirm(message)) e.preventDefault();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function Alert({ kind, children }: { kind: "error" | "success" | "info"; children: ReactNode }) {
   const styles = {
     error: "bg-red-50 text-red-800 ring-red-200",

@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui";
 import { PetForm } from "@/components/forms/AccountForms";
 
+// Depends on the logged-in user / URL, so it renders on every request.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.pets.editTitle };

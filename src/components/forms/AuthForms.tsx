@@ -115,6 +115,7 @@ export function LoginForm({
 }) {
   const [state, action] = useActionState(login, initial);
   return (
+    <div className="space-y-5">
     <form action={action} className="space-y-5">
       <input type="hidden" name="locale" value={locale} />
       {next && <input type="hidden" name="next" value={next} />}
@@ -129,15 +130,17 @@ export function LoginForm({
         <Link href={links.forgot} className="font-semibold text-navy underline">{t.forgotLink}</Link>
       </div>
       <ErrorAlert t={t} state={state} />
-      {state.error === "emailNotConfirmed" && state.values?.email && (
-        <ResendButton t={t} email={state.values.email} />
-      )}
       <SubmitButton className="w-full">{t.loginButton}</SubmitButton>
-      <p className="text-center text-sm text-muted">
-        {t.noAccount}{" "}
-        <Link href={links.signup} className="font-semibold text-navy underline">{t.signupButton}</Link>
-      </p>
     </form>
+    {/* Separate form (forms can't be nested) */}
+    {state.error === "emailNotConfirmed" && state.values?.email && (
+      <ResendButton t={t} email={state.values.email} />
+    )}
+    <p className="text-center text-sm text-muted">
+      {t.noAccount}{" "}
+      <Link href={links.signup} className="font-semibold text-navy underline">{t.signupButton}</Link>
+    </p>
+    </div>
   );
 }
 

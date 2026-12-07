@@ -5,6 +5,9 @@ import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { Card } from "@/components/ui";
 
+// Depends on the logged-in user / URL, so it renders on every request.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.dashboard.title };

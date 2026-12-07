@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { io } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { localePath, type Locale } from "@/i18n/config";
 
@@ -19,6 +20,7 @@ export type Profile = {
 
 /** The logged-in user's profile, or null. Reads cookies — use inside <Suspense> or a dynamic route. */
 export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
+  await io(); // session checks read the clock — always run at request time, never prerender
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   const userId = claims?.claims?.sub;

@@ -5,6 +5,9 @@ import { Card } from "@/components/ui";
 import { ProfileForm } from "@/components/forms/AccountForms";
 import { NewPasswordForm } from "@/components/forms/AuthForms";
 
+// Depends on the logged-in user / URL, so it renders on every request.
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.account.title };
