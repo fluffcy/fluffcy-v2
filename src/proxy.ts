@@ -1,12 +1,28 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, isLocale } from "@/i18n/config";
+import { legacyTarget } from "@/lib/legacy";
 
 // 1) Language routing — English lives at "/..." while the app folder is "app/[lang]/...".
 //    "/about" → served from /en/about (rewrite) · "/en/about" → redirect to "/about" · "/el/about" → as is
 // 2) Keeps the Supabase login session fresh (refreshes the auth cookies when needed).
+// 3) Old Sharetribe links (/l/…, /u/…, /s, /p/about…) are sent to the matching new pages.
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const legacy = legacyTarget(pathname, request.nextUrl.searchParams);
+  if (legacy) {
+    const url = request.nextUrl.clone();
+    if ("redirect" in legacy) {
+      const [path, query = ""] = legacy.redirect.split("?");
+      url.pathname = path;
+      url.search = query;
+      return NextResponse.redirect(url, 308);
+    }
+    url.pathname = `/api/legacy/${legacy.lookup}/${legacy.id}`;
+    url.search = "";
+    return NextResponse.rewrite(url);
+  }
   const firstSegment = pathname.split("/")[1];
 
   if (firstSegment === defaultLocale) {
