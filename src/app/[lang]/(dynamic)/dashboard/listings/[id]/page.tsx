@@ -5,6 +5,8 @@ import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { LISTING_COLUMNS, listingChecklist, unitFor, type Listing } from "@/lib/listings";
+import { questionnaireDone } from "@/lib/questionnaire.server";
+import type { QuestionnaireAnswers } from "@/lib/questionnaire";
 import { Alert, Card, ConfirmButton } from "@/components/ui";
 import { StatusBadge } from "@/components/listings/StatusBadge";
 import {
@@ -14,6 +16,7 @@ import {
   LocationPicker,
   PhotoManager,
   SubmitForm,
+  QuestionnaireForm,
 } from "@/components/listings/EditorForms";
 import { deleteListing, pauseListing, resumeListing, withdrawListing } from "@/app/actions/listings";
 
@@ -46,12 +49,16 @@ export default async function EditListingPage({ params, searchParams }: PageProp
     supabase.from("listing_availability").select("date, status").eq("listing_id", id).gte("date", new Date().toISOString().slice(0, 10)),
     supabase.from("id_documents").select("status").eq("user_id", profile.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  const [quizDone, { data: quiz }] = await Promise.all([
+    questionnaireDone(supabase, profile.id),
+    supabase.from("carer_questionnaires").select("answers").eq("user_id", profile.id).maybeSingle(),
+  ]);
   if (!listing) notFound();
 
   const f = t.listingForm;
   const locked = listing.status === "pending_review";
   const idStatus = (idDoc?.status ?? "none") as keyof typeof f.idStatus;
-  const checklist = listingChecklist(listing, photos?.length ?? 0, idStatus === "submitted" || idStatus === "verified");
+  const checklist = listingChecklist(listing, photos?.length ?? 0, idStatus === "submitted" || idStatus === "verified", quizDone);
   const complete = Object.values(checklist).every(Boolean);
   const stepHref = (s: Step) => `${href(`/dashboard/listings/${id}`)}?step=${s}`;
   const nextStep = STEPS[STEPS.indexOf(step) + 1];
@@ -138,6 +145,13 @@ export default async function EditListingPage({ params, searchParams }: PageProp
         )}
         {step === "verify" && (
           <div className="space-y-8">
+            {quizDone !== null && (quiz || !quizDone) && (
+              <section>
+                <h2 className="text-xl font-bold text-navy">{f.quiz.title}</h2>
+                <p className="mb-4 mt-1 text-muted">{f.quiz.text}</p>
+                <QuestionnaireForm t={f} answers={(quiz?.answers as Partial<QuestionnaireAnswers>) ?? null} />
+              </section>
+            )}
             <section>
               <h2 className="text-xl font-bold text-navy">{f.idTitle}</h2>
               <p className="mt-1 text-muted">{f.idText}</p>
@@ -151,7 +165,7 @@ export default async function EditListingPage({ params, searchParams }: PageProp
               <h2 className="text-xl font-bold text-navy">{f.submitTitle}</h2>
               <p className="mt-1 text-muted">{f.submitText}</p>
               <ul className="mt-4 space-y-2">
-                {(Object.keys(checklist) as (keyof typeof checklist)[]).map((k) => (
+                {(Object.keys(checklist) as (keyof typeof f.checklist)[]).map((k) => (
                   <li key={k} className="flex items-center gap-2 text-sm">
                     <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${checklist[k] ? "bg-mint text-navy" : "bg-cream-200 text-muted"}`}>
                       {checklist[k] ? "✓" : ""}

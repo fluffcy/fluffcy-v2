@@ -10,6 +10,7 @@ import { approveListing, rejectListing, setIdDocumentStatus } from "@/app/action
 import { ListingView } from "@/components/listings/ListingView";
 import { StatusBadge } from "@/components/listings/StatusBadge";
 import { Card, inputClass } from "@/components/ui";
+import type { QuestionnaireAnswers } from "@/lib/questionnaire";
 
 // Depends on the logged-in user / URL, so it renders on every request.
 export const instant = false;
@@ -33,10 +34,13 @@ export default async function AdminReviewListingPage({ params }: PageProps<"/[la
     supabase.from("listing_photos").select("id, storage_path").eq("listing_id", id).order("position"),
     supabase.from("listing_private").select("address").eq("listing_id", id).maybeSingle(),
     supabase.from("listing_availability").select("date, status").eq("listing_id", id),
-    supabase.from("profiles").select("full_name, phone, role, created_at").eq("id", listing.provider_id).single(),
+    supabase.from("profiles").select("full_name, phone, role, created_at, sharetribe_user_id").eq("id", listing.provider_id).single(),
     supabase.from("id_documents").select("id, storage_path, status, created_at").eq("user_id", listing.provider_id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     createAdminClient().auth.admin.getUserById(listing.provider_id),
   ]);
+  const { data: quiz } = await supabase.from("carer_questionnaires").select("answers, submitted_at").eq("user_id", listing.provider_id).maybeSingle();
+  const qa = quiz?.answers as QuestionnaireAnswers | undefined;
+  const qt = t.listingForm.quiz;
 
   // Private ID document: short-lived link, only works for admins (storage policy).
   const idUrl = idDoc
@@ -82,6 +86,23 @@ export default async function AdminReviewListingPage({ params }: PageProps<"/[la
           <p className="text-muted">{a.noIdDoc}</p>
         )}
       </div>
+
+      {provider?.role === "carer" && (
+        <div>
+          <p className="font-bold text-navy">{a.questionnaire.title}</p>
+          {qa ? (
+            <dl className="mt-1 space-y-2">
+              <div><dt className="text-xs text-muted">{qt.experience}</dt><dd>{qt.experienceOptions[qa.experience]}</dd></div>
+              <div><dt className="text-xs text-muted">{qt.animals}</dt><dd>{qa.animals.map((x) => qt.animalOptions[x]).join(", ")}</dd></div>
+              {([["ownPets", qt.ownPets], ["emergency", qt.emergency], ["difficult", qt.difficult], ["firstAid", qt.firstAid]] as const).map(([k, label]) => (
+                <div key={k}><dt className="text-xs text-muted">{label}</dt><dd className="whitespace-pre-line">{qa[k] || "—"}</dd></div>
+              ))}
+            </dl>
+          ) : (
+            <p className="text-muted">{provider.sharetribe_user_id ? a.questionnaire.imported : a.questionnaire.none}</p>
+          )}
+        </div>
+      )}
 
       {listing.status === "pending_review" && (
         <div className="space-y-4 border-t border-cream-200 pt-4">

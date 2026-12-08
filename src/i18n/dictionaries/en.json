@@ -316,7 +316,7 @@
       "photos": "Photos",
       "location": "Location",
       "availability": "Availability",
-      "verify": "ID & submit"
+      "verify": "Verify & submit"
     },
     "description": "Description",
     "descriptionHint": "Tell owners about yourself, your experience and what's included. At least 50 characters.",
@@ -381,6 +381,7 @@
       "price": "Price",
       "photos": "At least one photo",
       "location": "Location",
+      "questionnaire": "Pet care questionnaire",
       "id": "ID document uploaded"
     },
     "submit": "Submit for review",
@@ -396,7 +397,35 @@
       "incomplete": "Please complete all the items in the checklist first.",
       "invalid": "Please check the highlighted fields.",
       "outsideCyprus": "Please choose a location in Cyprus.",
-      "notAllowed": "This service isn't available for your account type."
+      "notAllowed": "This service isn't available for your account type.",
+      "questionnaire": "Please answer all required questions (the two longer answers need at least 30 characters) and tick the agreement."
+    },
+    "quiz": {
+      "title": "Pet care questionnaire",
+      "text": "A few questions about your experience. You only answer them once — our team reads them when reviewing your listing.",
+      "done": "Thanks — your questionnaire is saved. You can update your answers below.",
+      "experience": "How long have you been caring for pets?",
+      "experienceOptions": {
+        "lt1": "Less than 1 year",
+        "1to3": "1–3 years",
+        "3to5": "3–5 years",
+        "5plus": "More than 5 years"
+      },
+      "animals": "Which animals are you comfortable caring for?",
+      "animalOptions": {
+        "dogs": "Dogs",
+        "cats": "Cats",
+        "small": "Small animals (rabbits, guinea pigs…)",
+        "birds": "Birds",
+        "reptiles": "Reptiles"
+      },
+      "ownPets": "Do you have pets of your own? Tell us about them.",
+      "emergency": "What would you do if a pet in your care suddenly became ill or injured?",
+      "difficult": "How would you handle a nervous pet, or a dog that pulls on the lead or reacts to other dogs?",
+      "firstAid": "Do you have any pet first-aid training or certificates?",
+      "agree": "In an emergency I will contact the owner straight away, and a vet if needed, and always follow the owner's care instructions.",
+      "save": "Save answers",
+      "saved": "Saved."
     }
   },
   "listingPage": {
@@ -573,6 +602,11 @@
       "submittedListing": "Submitted it for review",
       "publishedListing": "Listing is live",
       "stuck": "{n} stopped before this step"
+    },
+    "questionnaire": {
+      "title": "Pet care questionnaire",
+      "none": "Not answered yet.",
+      "imported": "Imported from Sharetribe — verified there."
     }
   },
   "search": {

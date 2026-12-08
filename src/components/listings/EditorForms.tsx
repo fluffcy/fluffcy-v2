@@ -12,6 +12,7 @@ import {
   saveAvailability,
   saveDetails,
   saveLocation,
+  saveQuestionnaire,
   submitForReview,
   type ListingFormState,
 } from "@/app/actions/listings";
@@ -20,6 +21,7 @@ import { createBrowserSupabase } from "@/lib/supabase/client";
 import { resizeImage } from "@/lib/image";
 import { MAX_PHOTOS, photoUrl, type BookingMode } from "@/lib/listings";
 import { SERVICE_TYPES, type ServiceCode } from "@/lib/services";
+import { ANIMALS, EXPERIENCE, MIN_ANSWER, type QuestionnaireAnswers } from "@/lib/questionnaire";
 import { Alert, Field, Input, SubmitButton, inputClass } from "@/components/ui";
 import { MapView } from "@/components/map/MapView";
 import { MonthCalendar, type CalendarLabels } from "./MonthCalendar";
@@ -477,6 +479,54 @@ export function SubmitForm({ t, listingId, canSubmit }: { t: F; listingId: strin
       <button type="submit" disabled={!canSubmit} className="rounded-full bg-mint px-6 py-3 font-bold text-navy hover:bg-mint-600 disabled:cursor-not-allowed disabled:opacity-50">
         {t.submit}
       </button>
+    </form>
+  );
+}
+
+// ---------- Pet care questionnaire ----------
+export function QuestionnaireForm({ t, answers }: { t: F; answers: Partial<QuestionnaireAnswers> | null }) {
+  const [state, action] = useActionState(saveQuestionnaire, initial);
+  const router = useRouter();
+  useEffect(() => {
+    if (state.ok) router.refresh();
+  }, [state.ok, router]);
+  const q = t.quiz;
+  const a = answers ?? {};
+  const area = (name: "ownPets" | "emergency" | "difficult" | "firstAid", label: string, required: boolean) => (
+    <Field label={label}>
+      <textarea name={name} required={required} minLength={required ? MIN_ANSWER : undefined} maxLength={2000} rows={3} defaultValue={a[name] ?? ""} className={inputClass} />
+    </Field>
+  );
+  return (
+    <form action={action} className="space-y-5">
+      {answers && <Alert kind="success">{q.done}</Alert>}
+      <Field label={q.experience}>
+        <select name="experience" required defaultValue={a.experience ?? ""} className={inputClass}>
+          <option value="" disabled>—</option>
+          {EXPERIENCE.map((e) => <option key={e} value={e}>{q.experienceOptions[e]}</option>)}
+        </select>
+      </Field>
+      <fieldset>
+        <legend className="mb-1.5 block text-sm font-semibold text-navy">{q.animals}</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ANIMALS.map((x) => (
+            <label key={x} className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="animals" value={x} defaultChecked={a.animals?.includes(x)} className="h-4 w-4 accent-mint-600" />
+              {q.animalOptions[x]}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {area("ownPets", q.ownPets, false)}
+      {area("emergency", q.emergency, true)}
+      {area("difficult", q.difficult, true)}
+      {area("firstAid", q.firstAid, false)}
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="agree" required defaultChecked={!!a.agree} className="mt-0.5 h-5 w-5 accent-mint-600" />
+        <span>{q.agree}</span>
+      </label>
+      <Status t={t} state={state} okText={q.saved} />
+      <SubmitButton>{q.save}</SubmitButton>
     </form>
   );
 }

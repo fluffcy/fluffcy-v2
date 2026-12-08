@@ -8,8 +8,10 @@ import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config"
 import { SERVICE_TYPES } from "@/lib/services";
 import { MAX_PHOTOS, inCyprus, listingChecklist, roundForPublic } from "@/lib/listings";
 import { queueEvent } from "@/lib/tracking";
+import { ANIMALS, EXPERIENCE, MIN_ANSWER } from "@/lib/questionnaire";
+import { questionnaireDone } from "@/lib/questionnaire.server";
 
-export type ListingErrorKey = "generic" | "incomplete" | "invalid" | "outsideCyprus" | "notAllowed";
+export type ListingErrorKey = "generic" | "incomplete" | "invalid" | "outsideCyprus" | "notAllowed" | "questionnaire";
 export type ListingFormState = { ok?: boolean; error?: ListingErrorKey };
 
 const uuid = z.string().uuid();
@@ -223,6 +225,35 @@ export async function saveAvailability(
   return { ok: true };
 }
 
+// ---------- Pet care questionnaire ----------
+const questionnaireSchema = z.object({
+  experience: z.enum(EXPERIENCE),
+  animals: z.array(z.enum(ANIMALS)).min(1),
+  ownPets: z.string().trim().max(1000),
+  emergency: z.string().trim().min(MIN_ANSWER).max(2000),
+  difficult: z.string().trim().min(MIN_ANSWER).max(2000),
+  firstAid: z.string().trim().max(1000),
+  agree: z.literal("on").transform(() => true as const),
+});
+
+export async function saveQuestionnaire(_prev: ListingFormState, form: FormData): Promise<ListingFormState> {
+  const parsed = questionnaireSchema.safeParse({
+    experience: form.get("experience"),
+    animals: form.getAll("animals"),
+    ownPets: form.get("ownPets") ?? "",
+    emergency: form.get("emergency") ?? "",
+    difficult: form.get("difficult") ?? "",
+    firstAid: form.get("firstAid") ?? "",
+    agree: form.get("agree"),
+  });
+  if (!parsed.success) return { error: "questionnaire" };
+  const { supabase, userId } = await session();
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).single();
+  if (profile?.role !== "carer") return { error: "notAllowed" };
+  const { error } = await supabase.from("carer_questionnaires").upsert({ user_id: userId, answers: parsed.data });
+  return error ? { error: "generic" } : { ok: true };
+}
+
 // ---------- ID document ----------
 export async function recordIdDocument(storagePath: string): Promise<ListingFormState> {
   const { supabase, userId } = await session();
@@ -237,11 +268,12 @@ export async function submitForReview(_prev: ListingFormState, form: FormData): 
   if (!own) return { error: "generic" };
   const { listing, supabase, userId } = own;
 
-  const [{ count: photos }, { data: idDoc }] = await Promise.all([
+  const [{ count: photos }, { data: idDoc }, quiz] = await Promise.all([
     supabase.from("listing_photos").select("id", { count: "exact", head: true }).eq("listing_id", listing.id),
     supabase.from("id_documents").select("id").eq("user_id", userId).neq("status", "rejected").limit(1).maybeSingle(),
+    questionnaireDone(supabase, userId),
   ]);
-  const checklist = listingChecklist(listing, photos ?? 0, !!idDoc);
+  const checklist = listingChecklist(listing, photos ?? 0, !!idDoc, quiz);
   if (!Object.values(checklist).every(Boolean)) return { error: "incomplete" };
 
   const { error } = await supabase.from("listings").update({ status: "pending_review" }).eq("id", listing.id);
