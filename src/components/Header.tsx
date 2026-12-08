@@ -5,13 +5,14 @@ import { getCurrentProfile } from "@/lib/auth";
 import { logout } from "@/app/actions/auth";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { InboxLink } from "./messages/InboxLink";
 import { createClient } from "@/lib/supabase/server";
 
 type NavLink = { href: string; label: string };
 
 export async function Header() {
-  const { t, href } = await getI18n();
+  const { t, href, locale } = await getI18n();
 
   const links: NavLink[] = [
     { href: href("/search"), label: t.nav.findCare },
@@ -34,10 +35,13 @@ export async function Header() {
           ))}
         </nav>
 
-        {/* Depends on who is logged in, so it streams in after the static page */}
-        <Suspense fallback={<div className="h-10 w-24 md:w-44" />}>
-          <HeaderActions links={links} />
-        </Suspense>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher current={locale} />
+          {/* Depends on who is logged in, so it streams in after the static page */}
+          <Suspense fallback={<div className="h-10 w-24 md:w-44" />}>
+            <HeaderActions links={links} />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

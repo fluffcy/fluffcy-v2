@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getI18n } from "@/i18n/dictionaries";
+import { dateLocale } from "@/i18n/config";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui";
@@ -34,8 +35,8 @@ export default async function InboxPage() {
   const fmt = (iso: string) => {
     const d = new Date(iso);
     return d.toDateString() === new Date().toDateString()
-      ? d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      ? d.toLocaleTimeString(dateLocale(locale), { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString(dateLocale(locale), { day: "numeric", month: "short" });
   };
 
   return (

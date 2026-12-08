@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getI18n } from "@/i18n/dictionaries";
+import { dateLocale } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
 import { SERVICE_TYPES, type ServiceCode } from "@/lib/services";
 import { formatEuro, photoUrl, unitFor } from "@/lib/listings";
@@ -105,7 +106,7 @@ export default async function ProviderPage({ params }: PageProps<"/[lang]/provid
                   <div className="flex flex-wrap items-center gap-2 text-sm">
                     <strong className="text-navy">{r.author_first_name}</strong>
                     <Stars rating={r.rating} />
-                    <span className="text-muted">· {new Date(r.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
+                    <span className="text-muted">· {new Date(r.created_at).toLocaleDateString(dateLocale(locale), { month: "long", year: "numeric" })}</span>
                   </div>
                   {r.body && <p className="mt-1 whitespace-pre-line text-sm leading-relaxed">{r.body}</p>}
                 </li>

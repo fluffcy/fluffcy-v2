@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/dictionaries";
+import { dateLocale } from "@/i18n/config";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { BOOKING_COLUMNS, formatDeadline, formatRange, reviewDeadline, reviewWindowOpen, type Booking } from "@/lib/bookings";
@@ -113,7 +114,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
               <h2 className="text-lg font-bold text-navy">{rv.leaveTitle}</h2>
               <p className="mb-4 text-sm text-muted">
                 {(isOwner ? rv.leaveOwner : rv.leaveProvider).replace("{name}", other)}{" "}
-                {rv.deadline.replace("{date}", deadline14.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Nicosia" }))}
+                {rv.deadline.replace("{date}", deadline14.toLocaleDateString(dateLocale(locale), { day: "numeric", month: "short", timeZone: "Asia/Nicosia" }))}
               </p>
               <ReviewForm bookingId={id} labels={{ rating: rv.rating, stars: rv.stars, body: rv.body, bodyPlaceholder: rv.bodyPlaceholder, submit: rv.submit, thanks: rv.thanks, errors: rv.errors }} />
             </div>

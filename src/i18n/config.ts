@@ -1,8 +1,6 @@
 // Languages the site supports. English is served without a prefix ("/about"),
 // other languages get one ("/el/about", "/ru/about").
-// To add Greek or Russian: create src/i18n/dictionaries/el.json (same keys as en.json),
-// add it to `dictionaries` in ./dictionaries.ts, then add the code here.
-export const locales = ["en"] as const;
+export const locales = ["en", "el", "ru"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -21,4 +19,9 @@ export function localePath(locale: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   if (locale === defaultLocale) return clean;
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
+}
+
+/** Locale for dates and numbers (British-style dates for English). */
+export function dateLocale(locale: string): string {
+  return locale === "en" ? "en-GB" : locale;
 }
