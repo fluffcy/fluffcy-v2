@@ -2,7 +2,7 @@
 
 Replace the Sharetribe marketplace at fluffcy.com with our own app, built alongside it in December and switched over before the January renewal.
 
-**Status: APPROVED 2026-12-05.** Progress: M1 ✅ · M2 ✅ · M3 ✅ (2026-12-07) · M4 ✅ (2026-12-07) · M5 ✅ (2026-12-07; the daily unread-messages email ships with M6, when the Brevo API key is added) · M6 ✅ (2026-12-08, Stripe test mode) · M7 ✅ (2026-12-08) · next: M8 admin panel + reminders. Answers to the questions are recorded in section 9.
+**Status: APPROVED 2026-12-05.** Progress: M1 ✅ · M2 ✅ · M3 ✅ (2026-12-07) · M4 ✅ (2026-12-07) · M5 ✅ (2026-12-07; the daily unread-messages email ships with M6, when the Brevo API key is added) · M6 ✅ (2026-12-08, Stripe test mode) · M7 ✅ (2026-12-08) · M8 ✅ (2026-12-08) · next: M9 Sharetribe import. Answers to the questions are recorded in section 9.
 
 ---
 

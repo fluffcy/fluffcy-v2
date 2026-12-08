@@ -1,11 +1,15 @@
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-export function AdminNav({ t, current }: { t: Dictionary["admin"]; current: "overview" | "listings" | "idDocs" }) {
+export function AdminNav({ t, current }: { t: Dictionary["admin"]; current: "overview" | "listings" | "idDocs" | "users" | "bookings" | "settings" | "log" }) {
   const items = [
     { key: "overview", href: "/admin", label: t.nav.overview },
     { key: "listings", href: "/admin/listings", label: t.nav.listings },
     { key: "idDocs", href: "/admin/id-documents", label: t.nav.idDocs },
+    { key: "users", href: "/admin/users", label: t.nav.users },
+    { key: "bookings", href: "/admin/bookings", label: t.nav.bookings },
+    { key: "settings", href: "/admin/settings", label: t.nav.settings },
+    { key: "log", href: "/admin/log", label: t.nav.log },
   ] as const;
   return (
     <nav className="-mx-4 mb-8 overflow-x-auto px-4">

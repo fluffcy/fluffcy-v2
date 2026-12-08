@@ -407,7 +407,11 @@
       "overview": "Overview",
       "listings": "Listings to approve",
       "allListings": "All listings",
-      "idDocs": "ID documents"
+      "idDocs": "ID documents",
+      "users": "Users",
+      "bookings": "Bookings",
+      "settings": "Settings",
+      "log": "Activity log"
     },
     "pendingCount": "Listings waiting for approval",
     "idCount": "ID documents to check",
@@ -434,6 +438,111 @@
       "rejected": "Needs changes",
       "draft": "Drafts",
       "closed": "Paused"
+    },
+    "bookingsCount": "Paid bookings in progress",
+    "heldCount": "Payouts on hold",
+    "brevoDown": "⚠️ Emails are not being sent: Brevo rejected the API key (it may have expired after 90 days unused). Create a new key in Brevo and update BREVO_API_KEY in Render.",
+    "search": "Search name, email or phone",
+    "allRoles": "All account types",
+    "suspended": "Suspended",
+    "adminBadge": "Admin",
+    "joined": "Joined",
+    "noResults": "Nothing found.",
+    "user": {
+      "profile": "Profile",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Account type",
+      "verifiedEmail": "Email verified",
+      "stripe": "Stripe",
+      "stripeReady": "Connected",
+      "stripeNot": "Not connected",
+      "listings": "Listings",
+      "bookings": "Bookings",
+      "idDocs": "ID documents",
+      "suspend": "Suspend user",
+      "unsuspend": "Unsuspend user",
+      "suspendConfirm": "Suspend this user? They won't be able to log in and their live listings will be paused.",
+      "makeAdmin": "Make admin",
+      "removeAdmin": "Remove admin",
+      "adminConfirm": "Change this user's admin rights?",
+      "done": {
+        "suspended": "User suspended and logged out. Their live listings were paused.",
+        "unsuspended": "User can log in again. Their listings stay paused until they make them live.",
+        "saved": "Saved."
+      },
+      "errors": {
+        "self": "You can't change your own account here."
+      }
+    },
+    "booking": {
+      "owner": "Owner",
+      "provider": "Carer / vet",
+      "money": "Money",
+      "total": "Owner paid",
+      "fee": "Fluffcy fee",
+      "payout": "Carer payout",
+      "payoutStatus": "Payout",
+      "refunded": "Refunded so far",
+      "stripeLink": "Open in Stripe",
+      "payoutStatuses": {
+        "pending": "Waiting (paid automatically 24 h after the booking ends)",
+        "held": "On hold",
+        "transferred": "Paid to carer",
+        "reversed": "Cancelled / taken back"
+      },
+      "cancelTitle": "Cancel booking",
+      "cancelText": "Not paid yet — cancelling doesn't involve any money.",
+      "cancel": "Cancel booking",
+      "cancelConfirm": "Cancel this booking?",
+      "refundTitle": "Refund",
+      "refundText": "Money goes back to the owner's card (5–10 days). If the carer was already paid, the amount you enter below is taken back from their Stripe account.",
+      "refundAmount": "Refund to owner (€)",
+      "maxRefund": "max {amount}",
+      "carerDeduction": "Take back from carer (€)",
+      "maxDeduction": "max {amount}",
+      "alsoCancel": "Also mark the booking as cancelled",
+      "reason": "Reason (internal note)",
+      "refund": "Refund",
+      "refundConfirm": "Refund this booking? This can't be undone.",
+      "hold": "Put payout on hold",
+      "release": "Release payout",
+      "payNow": "Pay carer now",
+      "payNowConfirm": "Send the carer's payout now?",
+      "history": "Refund history",
+      "done": {
+        "cancelled": "Booking cancelled.",
+        "refunded": "Refund done.",
+        "held": "Payout put on hold.",
+        "released": "Payout released — it will be paid automatically.",
+        "paidOut": "Carer paid."
+      },
+      "errors": {
+        "state": "This action isn't possible for this booking right now.",
+        "amount": "Please check the amounts (they can't exceed what was paid).",
+        "stripe": "Stripe isn't configured.",
+        "stripeCall": "Stripe refused the request — see the Stripe dashboard for details."
+      }
+    },
+    "settingsPage": {
+      "title": "Fees & timings",
+      "intro": "Changes apply to new bookings only — existing bookings keep the fee they were made with.",
+      "service_fee_pct": "Service fee paid by owners (%)",
+      "commission_pct": "Commission taken from carers (%)",
+      "request_expiry_hours": "Carer must reply within (hours)",
+      "payment_expiry_hours": "Owner must pay within (hours)",
+      "payout_delay_hours": "Pay carers after the booking ends (hours)",
+      "save": "Save settings",
+      "saved": "Settings saved.",
+      "error": "Please check the values."
+    },
+    "logPage": {
+      "title": "Activity log",
+      "intro": "Every admin action, newest first.",
+      "when": "When",
+      "who": "Admin",
+      "what": "Action",
+      "target": "Item"
     }
   },
   "search": {

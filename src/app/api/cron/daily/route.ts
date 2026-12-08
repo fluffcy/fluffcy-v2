@@ -1,10 +1,9 @@
 import { cronAuthorized } from "../auth";
-import { sendUnreadDigests } from "@/lib/email";
+import { sendListingReminders, sendUnreadDigests } from "@/lib/email";
 
-// Daily (morning, Cyprus time): "you have unread messages" emails.
-// The 2-day / 5-day "create your listing" reminders join this job in M8.
+// Daily (morning, Cyprus time): unread-message emails + "create your listing" reminders (day 2 / day 5).
 export async function POST(req: Request) {
   if (!cronAuthorized(req)) return new Response("Unauthorized", { status: 401 });
-  const unreadDigests = await sendUnreadDigests();
-  return Response.json({ unreadDigests });
+  const [unreadDigests, listingReminders] = await Promise.all([sendUnreadDigests(), sendListingReminders()]);
+  return Response.json({ unreadDigests, listingReminders });
 }

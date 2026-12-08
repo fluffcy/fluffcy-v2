@@ -130,3 +130,31 @@ export async function sendUnreadDigests() {
   }
   return sent;
 }
+
+/** Daily: remind carers/vets who verified their email but haven't submitted a listing (day 2 and day 5). */
+export async function sendListingReminders() {
+  const db = createAdminClient();
+  const { data } = await db.rpc("listing_reminder_candidates");
+  let sent = 0;
+  for (const row of (data ?? []) as { user_id: string; first_name: string; kind: string }[]) {
+    const to = await emailOf(row.user_id);
+    if (!to) continue;
+    const late = row.kind === "listing_reminder_5d";
+    const ok = await sendEmail(
+      to,
+      late ? "Pet owners in Cyprus are looking for carers like you" : "Finish your Fluffcy listing in 5 minutes",
+      layout(
+        `Hi ${esc(row.first_name)} 🐾`,
+        late
+          ? "Your Fluffcy account is ready, but owners can't find you yet. Create your listing — add your service, price, a few photos and your area — and we'll review it within a day."
+          : "Thanks for joining Fluffcy! The next step is your listing: describe your service, set your price and availability, and add a photo. It only takes a few minutes.",
+        { label: "Create my listing", url: `${siteUrl()}/dashboard/listings/new` },
+      ),
+    );
+    if (ok) {
+      await db.from("email_log").insert({ user_id: row.user_id, kind: row.kind });
+      sent++;
+    }
+  }
+  return sent;
+}
