@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { savePet, updateProfile } from "@/app/actions/account";
+import { useFormStatus } from "react-dom";
+import { deleteAccount, savePet, updateProfile, type DeleteAccountState } from "@/app/actions/account";
 import type { FormState } from "@/app/actions/types";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Alert, Field, Input, PhoneInput, SubmitButton, inputClass } from "@/components/ui";
@@ -100,6 +101,31 @@ export function PetForm({
         <SubmitButton>{t.save}</SubmitButton>
         <Link href={cancelHref} className="font-semibold text-navy underline">{t.cancel}</Link>
       </div>
+    </form>
+  );
+}
+
+function DeleteButton({ label }: { label: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} className="rounded-full bg-red-600 px-6 py-3 font-bold text-white transition hover:bg-red-700 disabled:opacity-60">
+      {pending ? "…" : label}
+    </button>
+  );
+}
+
+export function DeleteAccountForm({ t, locale }: { t: Dictionary["account"]["delete"]; locale: string }) {
+  const [state, action] = useActionState(deleteAccount, {} as DeleteAccountState);
+  return (
+    <form action={action} className="space-y-4">
+      <input type="hidden" name="locale" value={locale} />
+      <p className="text-sm text-ink">{t.text}</p>
+      <label className="flex items-start gap-3 text-sm text-ink">
+        <input type="checkbox" name="confirm" className="mt-0.5 h-5 w-5 accent-red-600" />
+        <span>{t.confirm}</span>
+      </label>
+      {state.error && <Alert kind="error">{t.errors[state.error]}</Alert>}
+      <DeleteButton label={t.button} />
     </form>
   );
 }

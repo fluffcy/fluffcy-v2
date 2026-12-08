@@ -66,6 +66,21 @@ export async function addBrevoContact(email: string, fullName: string, role: str
   }
 }
 
+/** Account deleted → remove the Brevo contact too. Never throws. */
+export async function removeBrevoContact(email: string) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return;
+  try {
+    const res = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}?identifierType=email_id`, {
+      method: "DELETE",
+      headers: { "api-key": key, accept: "application/json" },
+    });
+    if (!res.ok && res.status !== 404) console.error(`[brevo] remove contact ${res.status}: ${await res.text()}`);
+  } catch (e) {
+    console.error("[brevo] remove contact failed", e);
+  }
+}
+
 async function emailOf(userId: string) {
   const { data } = await createAdminClient().auth.admin.getUserById(userId);
   return data.user?.email ?? null;

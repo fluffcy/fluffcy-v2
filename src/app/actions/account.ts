@@ -1,8 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { removeBrevoContact } from "@/lib/email";
 import { defaultLocale, isLocale, localePath } from "@/i18n/config";
 import type { FormState } from "./types";
 
@@ -84,4 +88,71 @@ export async function deletePet(form: FormData) {
   const { supabase } = await requireUserId();
   await supabase.from("pets").delete().eq("id", String(form.get("pet_id") ?? ""));
   redirect(localePath(localeOf(form), "/pets"));
+}
+
+// ---------- Delete account ----------
+// No booking history → everything is deleted. With bookings (financial records we must keep),
+// the account is anonymised instead: personal data, pets, ID documents, photos and addresses are
+// removed, listings closed, login disabled. Blocked while a booking or payout is still open.
+export type DeleteAccountState = { error?: "confirm" | "activeBookings" | "admin" | "generic" };
+
+export async function deleteAccount(_prev: DeleteAccountState, form: FormData): Promise<DeleteAccountState> {
+  if (form.get("confirm") !== "on") return { error: "confirm" };
+  const locale = localeOf(form);
+  const { supabase, id } = await requireUserId();
+  const db = createAdminClient();
+
+  const { data: profile } = await db.from("profiles").select("is_admin").eq("id", id).single();
+  if (!profile) return { error: "generic" };
+  if (profile.is_admin) return { error: "admin" };
+
+  const { data: bookings } = await db
+    .from("bookings")
+    .select("status, payout_status")
+    .or(`owner_id.eq.${id},provider_id.eq.${id}`);
+  const open = (bookings ?? []).some(
+    (b) => ["requested", "accepted", "paid"].includes(b.status) || (b.status === "completed" && ["pending", "held"].includes(b.payout_status)),
+  );
+  if (open) return { error: "activeBookings" };
+
+  const { data: user } = await db.auth.admin.getUserById(id);
+  const email = user.user?.email ?? null;
+
+  // Files first: they aren't removed by the database cascade.
+  const { data: listings } = await db.from("listings").select("id").eq("provider_id", id);
+  const listingIds = (listings ?? []).map((l) => l.id);
+  const [{ data: photos }, { data: docs }] = await Promise.all([
+    listingIds.length ? db.from("listing_photos").select("storage_path").in("listing_id", listingIds) : Promise.resolve({ data: [] }),
+    db.from("id_documents").select("storage_path").eq("user_id", id),
+  ]);
+  if (photos?.length) await db.storage.from("listing-photos").remove(photos.map((p) => p.storage_path));
+  if (docs?.length) await db.storage.from("id-documents").remove(docs.map((d) => d.storage_path));
+
+  if (!bookings?.length) {
+    const { error } = await db.auth.admin.deleteUser(id); // cascades to profile, pets, listings, messages…
+    if (error) return { error: "generic" };
+  } else {
+    const steps = await Promise.all([
+      db.from("pets").delete().eq("owner_id", id),
+      db.from("id_documents").delete().eq("user_id", id),
+      listingIds.length ? db.from("listing_photos").delete().in("listing_id", listingIds) : Promise.resolve({ error: null }),
+      listingIds.length ? db.from("listing_private").delete().in("listing_id", listingIds) : Promise.resolve({ error: null }),
+      listingIds.length ? db.from("listings").update({ status: "closed", description: "", qualifications: "" }).in("id", listingIds) : Promise.resolve({ error: null }),
+      db.from("profiles").update({ full_name: "Deleted user", phone: null, avatar_path: null, suspended_at: new Date().toISOString() }).eq("id", id),
+    ]);
+    if (steps.some((s) => s.error)) return { error: "generic" };
+    const { error } = await db.auth.admin.updateUserById(id, {
+      email: `deleted-${id}@deleted.fluffcy.invalid`,
+      email_confirm: true,
+      password: crypto.randomUUID() + crypto.randomUUID(),
+      user_metadata: {},
+      ban_duration: "876000h",
+    });
+    if (error) return { error: "generic" };
+  }
+
+  if (email) after(() => removeBrevoContact(email));
+  updateTag("listings");
+  await supabase.auth.signOut();
+  redirect(`${localePath(locale, "/")}?deleted=1`);
 }

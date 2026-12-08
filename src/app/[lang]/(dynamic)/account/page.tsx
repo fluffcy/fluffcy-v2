@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getI18n } from "@/i18n/dictionaries";
 import { requireProfile } from "@/lib/auth";
 import { Card } from "@/components/ui";
-import { ProfileForm } from "@/components/forms/AccountForms";
+import { DeleteAccountForm, ProfileForm } from "@/components/forms/AccountForms";
 import { NewPasswordForm } from "@/components/forms/AuthForms";
 
 // Depends on the logged-in user / URL, so it renders on every request.
@@ -39,6 +39,11 @@ export default async function AccountPage() {
       <Card>
         <h2 className="mb-6 text-xl font-bold text-navy">{t.account.changePassword}</h2>
         <NewPasswordForm t={t.auth} buttonLabel={t.account.changePassword} successText={t.account.passwordSaved} />
+      </Card>
+
+      <Card>
+        <h2 className="mb-4 text-xl font-bold text-red-700">{t.account.delete.title}</h2>
+        <DeleteAccountForm t={t.account.delete} locale={locale} />
       </Card>
     </div>
   );

@@ -204,7 +204,19 @@
     "emailLabel": "Email",
     "roleLabel": "Account type",
     "changePassword": "Change password",
-    "passwordSaved": "Password updated."
+    "passwordSaved": "Password updated.",
+    "delete": {
+      "title": "Delete my account",
+      "text": "This permanently removes your profile, pets, listings, photos and ID documents, and you will be logged out. Records of past bookings and payments are kept as the law requires, without your name or contact details. This cannot be undone.",
+      "confirm": "I understand that my account will be deleted and cannot be restored.",
+      "button": "Delete my account",
+      "errors": {
+        "confirm": "Please tick the box to confirm.",
+        "activeBookings": "You have a booking or payout that isn't finished yet. Please wait until it's completed (or cancel it), then try again.",
+        "admin": "Admin accounts can't be deleted here. Remove your admin rights first.",
+        "generic": "Something went wrong. Please try again or contact support@fluffcy.com."
+      }
+    }
   },
   "pets": {
     "title": "My pets",
