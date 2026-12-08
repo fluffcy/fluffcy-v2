@@ -38,6 +38,34 @@ export async function sendEmail(to: string, subject: string, html: string) {
   }
 }
 
+/**
+ * New sign-up → Brevo contact (replaces the old "Sign-ups → Brevo" Zap).
+ * Optional list ids (comma-separated): BREVO_LIST_IDS for everyone, plus BREVO_LIST_IDS_OWNER /
+ * BREVO_LIST_IDS_CARER / BREVO_LIST_IDS_VET by account type. Never throws.
+ */
+export async function addBrevoContact(email: string, fullName: string, role: string) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return;
+  const ids = (v?: string) => (v ?? "").split(",").map((x) => Number(x.trim())).filter((n) => Number.isInteger(n) && n > 0);
+  const listIds = [...new Set([...ids(process.env.BREVO_LIST_IDS), ...ids(process.env[`BREVO_LIST_IDS_${role.toUpperCase()}`])])];
+  const [first, ...rest] = fullName.trim().split(/\s+/);
+  try {
+    const res = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        email,
+        attributes: { FIRSTNAME: first ?? "", LASTNAME: rest.join(" ") },
+        ...(listIds.length ? { listIds } : {}),
+        updateEnabled: true,
+      }),
+    });
+    if (!res.ok) console.error(`[brevo] add contact ${res.status}: ${await res.text()}`);
+  } catch (e) {
+    console.error("[brevo] add contact failed", e);
+  }
+}
+
 async function emailOf(userId: string) {
   const { data } = await createAdminClient().auth.admin.getUserById(userId);
   return data.user?.email ?? null;

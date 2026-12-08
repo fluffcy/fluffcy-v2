@@ -14,6 +14,7 @@ import { payBooking } from "@/app/actions/payments";
 import { Alert, Card, ConfirmButton, inputClass } from "@/components/ui";
 import { ReviewForm } from "@/components/reviews/ReviewForm";
 import { Stars } from "@/components/reviews/Stars";
+import { TrackEvent } from "@/components/Tracking";
 
 // Depends on the logged-in user, so it renders on every request.
 export const instant = false;
@@ -91,6 +92,9 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
       <Link href={href("/bookings")} className="text-sm font-semibold text-navy underline">← {bt.listTitle}</Link>
       {sp.paid === "1" && b.status === "paid" && <Alert kind="success">{bt.paidThanks}</Alert>}
+      {sp.paid === "1" && b.status === "paid" && isOwner && (
+        <TrackEvent name="Purchase" id={b.id} params={{ value: b.total_cents / 100, currency: "EUR" }} />
+      )}
       {err && <Alert kind="error">{err}</Alert>}
 
       <div>

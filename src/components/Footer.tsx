@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/Tracking";
 import { getI18n } from "@/i18n/dictionaries";
 import { cacheLife } from "next/cache";
 import { Logo } from "./Logo";
@@ -33,6 +34,7 @@ export async function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href={href("/terms")} className="hover:text-mint-600">{t.footer.terms}</Link></li>
             <li><Link href={href("/privacy")} className="hover:text-mint-600">{t.footer.privacy}</Link></li>
+            <li><CookieSettingsButton label={t.cookies.settings} /></li>
           </ul>
         </div>
       </div>

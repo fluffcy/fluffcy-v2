@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Manrope, Nunito } from "next/font/google";
 import { lang } from "next/root-params";
-import { locales } from "@/i18n/config";
+import { localePath, locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionaries";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Tracking } from "@/components/Tracking";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -33,12 +34,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const { t, locale } = await getI18n();
   return (
     <html lang={await lang()} className={`${manrope.variable} ${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Tracking t={t.cookies} privacyHref={localePath(locale, "/privacy")} />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { homeFor } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath } from "@/i18n/config";
 import { siteUrl } from "@/lib/stripe";
+import { queueEventOn } from "@/lib/tracking";
 
 // Target of the links in Supabase emails (verify email, reset password).
 // The email templates link to: <site>/api/auth/confirm?token_hash=...&type=email|recovery
@@ -28,5 +29,5 @@ export async function GET(request: NextRequest) {
   const locale = profile && isLocale(profile.locale) ? profile.locale : defaultLocale;
 
   if (type === "recovery") return to(localePath(locale, "/reset-password"));
-  return to(profile ? homeFor(profile.role, locale, true) : localePath(locale, "/"));
+  return queueEventOn(to(profile ? homeFor(profile.role, locale, true) : localePath(locale, "/")), { name: "EmailVerified", params: { role: profile?.role } });
 }

@@ -411,6 +411,7 @@
       "allListings": "All listings",
       "idDocs": "ID documents",
       "users": "Users",
+      "funnel": "Funnel",
       "bookings": "Bookings",
       "settings": "Settings",
       "log": "Activity log"
@@ -545,6 +546,21 @@
       "who": "Admin",
       "what": "Action",
       "target": "Item"
+    },
+    "funnel": {
+      "intro": "People who signed up in the period, and how far they got.",
+      "lastDays": "Last {days} days",
+      "owners": "Pet owners",
+      "providers": "Carers & vets",
+      "signedUp": "Created an account",
+      "verified": "Confirmed their email",
+      "addedPet": "Added a pet",
+      "requestedBooking": "Requested a booking",
+      "paidBooking": "Paid for a booking",
+      "startedListing": "Started a listing",
+      "submittedListing": "Submitted it for review",
+      "publishedListing": "Listing is live",
+      "stuck": "{n} stopped before this step"
     }
   },
   "search": {
@@ -769,5 +785,13 @@
     "listings": "Services",
     "reviews": "What pet owners say",
     "noListings": "No services available right now."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "We use cookies from Meta (Facebook) to measure our ads and improve Fluffcy. Is that OK? Essential cookies for logging in are always on.",
+    "privacy": "Privacy policy",
+    "accept": "Accept",
+    "decline": "No thanks",
+    "settings": "Cookie settings"
   }
 }

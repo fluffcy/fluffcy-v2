@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { SERVICE_TYPES } from "@/lib/services";
 import { MAX_PHOTOS, inCyprus, listingChecklist, roundForPublic } from "@/lib/listings";
+import { queueEvent } from "@/lib/tracking";
 
 export type ListingErrorKey = "generic" | "incomplete" | "invalid" | "outsideCyprus" | "notAllowed";
 export type ListingFormState = { ok?: boolean; error?: ListingErrorKey };
@@ -66,6 +67,7 @@ export async function createListing(_prev: ListingFormState, form: FormData): Pr
     .select("id")
     .single();
   if (error || !data) return { error: "generic" };
+  await queueEvent({ name: "ListingStarted", params: { service: parsed.data.service_type } });
   redirect(localePath(locale, `/dashboard/listings/${data.id}?step=details`));
 }
 
@@ -243,7 +245,9 @@ export async function submitForReview(_prev: ListingFormState, form: FormData): 
   if (!Object.values(checklist).every(Boolean)) return { error: "incomplete" };
 
   const { error } = await supabase.from("listings").update({ status: "pending_review" }).eq("id", listing.id);
-  return error ? { error: "generic" } : { ok: true };
+  if (error) return { error: "generic" };
+  await queueEvent({ name: "SubmitApplication" });
+  return { ok: true };
 }
 
 async function setStatus(form: FormData, from: string[], to: string) {

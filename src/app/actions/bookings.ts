@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { emailBookingEvent } from "@/lib/email";
 import { stripeConfigured, syncStripeAccount } from "@/lib/stripe";
+import { queueEvent } from "@/lib/tracking";
 
 export type BookingErrorKey = "generic" | "dates" | "unavailable" | "pets" | "own" | "enquiry" | "stripe" | "notAllowed" | "payment";
 export type BookingFormState = { error?: BookingErrorKey };
@@ -61,6 +62,7 @@ export async function requestBooking(_prev: BookingFormState, form: FormData): P
   });
   if (error || !bookingId) return { error: errorKey(error?.message) };
   after(() => emailBookingEvent(bookingId as string, "requested"));
+  await queueEvent({ name: "BookingRequested" });
   redirect(localePath(locale, `/bookings/${bookingId}`));
 }
 

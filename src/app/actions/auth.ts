@@ -1,10 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { homeFor, safeNext } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
+import { addBrevoContact } from "@/lib/email";
+import { queueEvent } from "@/lib/tracking";
 import type { AuthErrorKey, FormState } from "./types";
 
 const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -78,6 +81,8 @@ export async function signup(_prev: FormState, form: FormData): Promise<FormStat
   // With email confirmation on, Supabase hides "already registered" by returning a user with no identities.
   if (data.user && data.user.identities?.length === 0) return { error: "emailTaken", values };
 
+  after(() => addBrevoContact(d.email, d.full_name, d.role));
+  await queueEvent({ name: "CompleteRegistration", params: { role: d.role } });
   redirect(`${localePath(locale, "/signup/check-email")}?email=${encodeURIComponent(d.email)}`);
 }
 
