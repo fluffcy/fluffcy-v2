@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getI18n } from "@/i18n/dictionaries";
 import { SERVICE_TYPES } from "@/lib/services";
+import { Paw, PawTrail } from "@/components/Paw";
 
 export default async function HomePage() {
   const { t, href } = await getI18n();
@@ -8,9 +9,12 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero + search */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <h1 className="max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl">{t.home.heroTitle}</h1>
+      <section className="paw-pattern relative overflow-hidden bg-navy text-white">
+        <Paw className="absolute -right-10 -top-6 h-64 w-64 text-mint/10" rotate={24} />
+        <Paw className="absolute bottom-10 right-1/4 hidden h-24 w-24 text-mint/10 lg:block" rotate={-18} />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
+          <PawTrail className="mb-4 text-mint" />
+          <h1 className="max-w-2xl text-4xl font-black leading-tight sm:text-6xl">{t.home.heroTitle}</h1>
           <p className="mt-4 max-w-xl text-lg text-white/80">{t.home.heroSubtitle}</p>
 
           <form action={href("/search")} method="get" className="mt-8 grid gap-3 rounded-3xl bg-white p-3 text-ink shadow-xl sm:grid-cols-[1fr_1fr_auto]">
@@ -36,7 +40,9 @@ export default async function HomePage() {
 
       {/* Services */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{t.home.servicesTitle}</h2>
+        <h2 className="flex items-center gap-3 text-2xl font-black text-navy sm:text-4xl">
+          {t.home.servicesTitle} <Paw className="h-7 w-7 text-mint" rotate={15} />
+        </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICE_TYPES.map((s) => (
             <Link
@@ -55,7 +61,9 @@ export default async function HomePage() {
       {/* Trust */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{t.home.trustTitle}</h2>
+          <h2 className="flex items-center gap-3 text-2xl font-black text-navy sm:text-4xl">
+            {t.home.trustTitle} <Paw className="h-7 w-7 text-mint" rotate={-12} />
+          </h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-3">
             {[
               [t.home.trust1Title, t.home.trust1Text, "✅"],
@@ -74,9 +82,10 @@ export default async function HomePage() {
 
       {/* Carer CTA */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="flex flex-col items-start gap-6 rounded-3xl bg-mint p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+        <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-mint p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
           <div className="max-w-xl">
-            <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">{t.home.carerTitle}</h2>
+            <Paw className="pointer-events-none absolute -bottom-8 right-48 hidden h-40 w-40 text-navy/10 sm:block" rotate={-25} />
+            <h2 className="text-2xl font-black text-navy sm:text-4xl">{t.home.carerTitle}</h2>
             <p className="mt-2 text-navy/80">{t.home.carerText}</p>
           </div>
           <Link href={href("/signup")} className="shrink-0 rounded-full bg-navy px-6 py-3 font-bold text-white hover:bg-navy-700">

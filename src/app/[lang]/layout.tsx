@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Nunito } from "next/font/google";
 import { lang } from "next/root-params";
 import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionaries";
@@ -10,6 +10,13 @@ import "../globals.css";
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "greek", "cyrillic"],
+});
+
+// Rounded, friendly headings. Nunito has no Greek letters: Greek headings fall back to Manrope.
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin", "cyrillic"],
+  weight: ["700", "800", "900"],
 });
 
 export async function generateStaticParams() {
@@ -27,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
-    <html lang={await lang()} className={`${manrope.variable} h-full antialiased`}>
+    <html lang={await lang()} className={`${manrope.variable} ${nunito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
