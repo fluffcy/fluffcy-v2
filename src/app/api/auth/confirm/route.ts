@@ -3,6 +3,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { homeFor } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath } from "@/i18n/config";
+import { siteUrl } from "@/lib/stripe";
 
 // Target of the links in Supabase emails (verify email, reset password).
 // The email templates link to: <site>/api/auth/confirm?token_hash=...&type=email|recovery
@@ -10,7 +11,8 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const to = (path: string) => NextResponse.redirect(new URL(path, request.nextUrl.origin));
+  // Behind Render the request origin is the internal address (localhost:10000), so use the public site URL.
+  const to = (path: string) => NextResponse.redirect(new URL(path, siteUrl()));
 
   if (!tokenHash || !type) return to("/login?error=link");
 

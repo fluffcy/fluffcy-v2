@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { savePet, updateProfile } from "@/app/actions/account";
 import type { FormState } from "@/app/actions/types";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { Alert, Field, Input, SubmitButton, inputClass } from "@/components/ui";
+import { Alert, Field, Input, PhoneInput, SubmitButton, inputClass } from "@/components/ui";
 
 const initial: FormState = {};
 
@@ -24,7 +24,7 @@ export function ProfileForm({
         <Input name="full_name" required maxLength={100} defaultValue={v.full_name} key={`n-${v.full_name}`} />
       </Field>
       <Field label={t.auth.phone} hint={t.auth.phoneHint}>
-        <Input name="phone" type="tel" required minLength={6} maxLength={30} defaultValue={v.phone} key={`p-${v.phone}`} />
+        <PhoneInput name="phone" required minLength={5} maxLength={25} autoComplete="tel-national" defaultValue={v.phone} key={`p-${v.phone}`} />
       </Field>
       {state.error && <Alert kind="error">{t.auth.errors[state.error]}</Alert>}
       {state.ok && <Alert kind="success">{t.account.saved}</Alert>}

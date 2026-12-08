@@ -11,7 +11,7 @@ import {
 } from "@/app/actions/auth";
 import type { FormState } from "@/app/actions/types";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { Alert, Field, Input, SubmitButton } from "@/components/ui";
+import { Alert, Field, Input, PasswordInput, PhoneInput, SubmitButton } from "@/components/ui";
 
 type T = Dictionary["auth"];
 const initial: FormState = {};
@@ -69,13 +69,13 @@ export function SignupForm({
         <Input name="full_name" required maxLength={100} autoComplete="name" defaultValue={v.full_name} />
       </Field>
       <Field label={t.phone} hint={t.phoneHint}>
-        <Input name="phone" type="tel" required minLength={6} maxLength={30} autoComplete="tel" placeholder="+357 …" defaultValue={v.phone} />
+        <PhoneInput name="phone" required minLength={5} maxLength={25} autoComplete="tel-national" placeholder="99 123456" defaultValue={v.phone} />
       </Field>
       <Field label={t.email}>
         <Input name="email" type="email" required autoComplete="email" defaultValue={v.email} />
       </Field>
       <Field label={t.password} hint={t.passwordHint}>
-        <Input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />
+        <PasswordInput name="password" required minLength={8} maxLength={72} autoComplete="new-password" showLabel={t.showPassword} hideLabel={t.hidePassword} />
       </Field>
 
       <label className="flex items-start gap-3 text-sm">
@@ -124,7 +124,7 @@ export function LoginForm({
         <Input name="email" type="email" required autoComplete="email" defaultValue={state.values?.email} />
       </Field>
       <Field label={t.password}>
-        <Input name="password" type="password" required autoComplete="current-password" />
+        <PasswordInput name="password" required autoComplete="current-password" showLabel={t.showPassword} hideLabel={t.hidePassword} />
       </Field>
       <div className="text-right text-sm">
         <Link href={links.forgot} className="font-semibold text-navy underline">{t.forgotLink}</Link>
@@ -208,7 +208,7 @@ export function NewPasswordForm({
       ) : (
         <>
           <Field label={t.newPassword} hint={t.passwordHint}>
-            <Input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />
+            <PasswordInput name="password" required minLength={8} maxLength={72} autoComplete="new-password" showLabel={t.showPassword} hideLabel={t.hidePassword} />
           </Field>
           <ErrorAlert t={t} state={state} />
           <SubmitButton>{buttonLabel}</SubmitButton>
