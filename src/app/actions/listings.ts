@@ -40,7 +40,7 @@ async function ownListing(listingId: string) {
   if (!uuid.safeParse(listingId).success) return null;
   const { data } = await supabase
     .from("listings")
-    .select("id, provider_id, status, title, description, price_cents, lat_public")
+    .select("id, provider_id, status, title, description, price_cents, lat_public, default_weekdays")
     .eq("id", listingId)
     .maybeSingle();
   if (!data || data.provider_id !== userId) return null;

@@ -78,18 +78,19 @@ export function isAvailable(dateIso: string, weekdays: number[], exceptions: Map
 
 /** Which checklist items are complete before a listing can be submitted for review. */
 export function listingChecklist(
-  l: Pick<Listing, "title" | "description" | "price_cents" | "lat_public">,
+  l: Pick<Listing, "title" | "description" | "price_cents" | "lat_public" | "default_weekdays">,
   photoCount: number,
   hasIdDoc: boolean,
   /** null = not needed for this account (vets). */
   questionnaire: boolean | null = null,
-): Partial<Record<"title" | "description" | "price" | "photos" | "location" | "id" | "questionnaire", boolean>> {
+): Partial<Record<"title" | "description" | "price" | "photos" | "location" | "availability" | "id" | "questionnaire", boolean>> {
   return {
     title: l.title.trim().length >= 5,
     description: l.description.trim().length >= MIN_DESCRIPTION,
     price: (l.price_cents ?? 0) >= 100,
     photos: photoCount > 0,
     location: l.lat_public != null,
+    availability: (l.default_weekdays ?? []).length > 0,
     ...(questionnaire === null ? {} : { questionnaire }),
     id: hasIdDoc,
   };

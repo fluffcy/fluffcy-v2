@@ -381,6 +381,7 @@
       "price": "Price",
       "photos": "At least one photo",
       "location": "Location",
+      "availability": "At least one working day",
       "questionnaire": "Pet care questionnaire",
       "id": "ID document uploaded"
     },
