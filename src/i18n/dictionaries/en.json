@@ -17,7 +17,8 @@
     "logout": "Log out",
     "admin": "Admin",
     "inbox": "Inbox",
-    "bookings": "Bookings"
+    "bookings": "Bookings",
+    "safety": "Trust & safety"
   },
   "footer": {
     "tagline": "Trusted pet care across Cyprus.",
@@ -71,7 +72,8 @@
     "trust3Text": "Message carers directly on Fluffcy to ask questions and meet first.",
     "carerTitle": "Love animals? Earn as a Fluffcy carer",
     "carerText": "Set your own prices and availability. Listing is free and you keep 100% of your price.",
-    "carerButton": "Become a carer"
+    "carerButton": "Become a carer",
+    "trustMore": "How we keep pets and owners safe →"
   },
   "howItWorks": {
     "title": "How Fluffcy works",
@@ -115,6 +117,69 @@
       }
     ],
     "cta": "Find pet care"
+  },
+  "safety": {
+    "title": "Trust & safety",
+    "description": "How Fluffcy checks every carer, protects your payment and helps if something goes wrong.",
+    "intro": "Leaving your pet with someone new is a big deal. Here is exactly how Fluffcy checks carers, protects your money and helps if something goes wrong.",
+    "sections": [
+      {
+        "icon": "🪪",
+        "title": "How we check every carer",
+        "items": [
+          "ID check: every carer uploads an ID card or passport. Only our team sees it. It is never shown on a listing.",
+          "Pet care questionnaire: carers answer questions on feeding, health, behaviour and emergencies before they can submit a listing.",
+          "Manual approval: a real person on our team reviews every listing, photo and bio before it goes live. Listings that don't meet our standards are rejected.",
+          "Ongoing standards: we can suspend or remove carers after repeated bad reviews or rule breaks."
+        ]
+      },
+      {
+        "icon": "🔒",
+        "title": "Your payment is protected",
+        "items": [
+          "You pay online through Stripe. Fluffcy never sees or stores your card details.",
+          "Carers are paid 24 hours after the booking ends, not before, so there is time to tell us about a problem.",
+          "Clear cancellation rules: a full refund if you cancel 7 or more days ahead, 75% at 3–6 days and 50% at 1–2 days. Full details are in our terms.",
+          "If your carer has to cancel a paid booking, tell us and we will refund you in full."
+        ]
+      },
+      {
+        "icon": "⭐",
+        "title": "Honest reviews",
+        "items": [
+          "Reviews can only be left after a completed booking on Fluffcy, so every review comes from real care.",
+          "We remove reviews that are offensive, false or unrelated to the booking."
+        ]
+      },
+      {
+        "icon": "💬",
+        "title": "Get to know your carer first",
+        "items": [
+          "Message carers on Fluffcy before you book and ask anything.",
+          "Arrange a meet & greet so your pet can meet them before the booking starts.",
+          "Keep chats and payments on Fluffcy. It gives us a record if you need help, and payments outside Fluffcy are not protected."
+        ]
+      },
+      {
+        "icon": "🩺",
+        "title": "If something goes wrong",
+        "items": [
+          "Before the booking, give your carer your vet's details, any medication and your pet's routine.",
+          "If your pet becomes unwell, the carer contacts you straight away and takes your pet to your vet or the nearest open vet.",
+          "Then email us at support@fluffcy.com and a person on our team will help."
+        ]
+      }
+    ],
+    "carersTitle": "Safety for carers too",
+    "carers": [
+      "You choose which requests to accept, and you can message the owner first.",
+      "Owners must tell you about their pet's health, diet and behaviour.",
+      "The owner pays before the booking starts, so you know the money is there. You keep 100% of your price."
+    ],
+    "contactTitle": "Questions or a problem?",
+    "contactText": "Email support@fluffcy.com and a real person on our team will reply.",
+    "cta": "Find pet care",
+    "ctaCarer": "Become a carer"
   },
   "about": {
     "title": "About Fluffcy"
@@ -194,7 +259,12 @@
       "invalidEmail": "Please enter a valid email address.",
       "acceptTerms": "Please accept the terms to continue.",
       "suspended": "This account has been suspended. Please contact Fluffcy."
-    }
+    },
+    "confirmTitle": "Almost there",
+    "confirmEmailText": "Tap the button to verify your email and log in to Fluffcy.",
+    "confirmEmailButton": "Verify my email",
+    "confirmRecoveryText": "Tap the button to choose a new password for your Fluffcy account.",
+    "confirmRecoveryButton": "Choose a new password"
   },
   "account": {
     "title": "Your account",
@@ -443,7 +513,9 @@
     "enquire": "Send an enquiry",
     "comingSoon": "Online booking opens very soon — message the carer in the meantime.",
     "preview": "Preview — this listing is not public yet.",
-    "feeNote": "+ 7% service fee"
+    "feeNote": "+ 7% service fee",
+    "safetyNote": "Every carer on Fluffcy has uploaded an ID, answered our pet care questionnaire and been approved by our team.",
+    "safetyLink": "Trust & safety"
   },
   "admin": {
     "title": "Admin",

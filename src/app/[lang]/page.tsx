@@ -77,6 +77,9 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          <Link href={href("/safety")} className="mt-8 inline-block font-bold text-navy underline decoration-mint decoration-2 underline-offset-4 hover:text-mint-600">
+            {t.home.trustMore}
+          </Link>
         </div>
       </section>
 

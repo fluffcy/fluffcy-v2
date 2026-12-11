@@ -1,6 +1,6 @@
 # Terms of service
 
-*Last updated: December 8, 2026*
+*Last updated: December 11, 2026*
 
 Welcome to Fluffcy. These Terms of Service ("Terms") govern your use of the fluffcy.com website and marketplace platform operated by Fluffcy ("we", "us", or "our").
 
@@ -60,6 +60,8 @@ You are responsible for all activity that occurs under your account.
 - **On the day of service or no-show:** no refund to customer, 100% payout to provider.
 
 The customer service fee (7%) is non-refundable for cancellations made less than 7 days before the booking.
+
+**If the provider cancels** a paid booking, for any reason, the customer receives a full refund, including the service fee. Contact us at [support@fluffcy.com](mailto:support@fluffcy.com) and we will also help you find another provider.
 
 ## 8. Provider verification
 

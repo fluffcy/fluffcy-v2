@@ -26,6 +26,7 @@ export async function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href={href("/about")} className="hover:text-mint-600">{t.nav.about}</Link></li>
             <li><Link href={href("/how-it-works")} className="hover:text-mint-600">{t.nav.howItWorks}</Link></li>
+            <li><Link href={href("/safety")} className="hover:text-mint-600">{t.nav.safety}</Link></li>
             <li><Link href={href("/signup")} className="hover:text-mint-600">{t.nav.becomeCarer}</Link></li>
           </ul>
         </div>

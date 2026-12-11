@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Stars } from "@/components/reviews/Stars";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { localePath, type Locale } from "@/i18n/config";
 import { SERVICE_TYPES } from "@/lib/services";
 import { formatEuro, photoUrl, unitFor, type Listing } from "@/lib/listings";
 import { Card } from "@/components/ui";
@@ -157,6 +158,13 @@ export function ListingView({
             {listing.booking_mode === "request_and_pay" && <p className="mt-1 text-xs text-muted">{lp.feeNote}</p>}
             {sidebar && <div className="mt-5">{sidebar}</div>}
           </Card>
+          <p className="flex gap-2 rounded-2xl bg-mint/20 p-4 text-xs text-navy/80">
+            <span aria-hidden="true">🛡️</span>
+            <span>
+              {lp.safetyNote}{" "}
+              <Link href={localePath(locale as Locale, "/safety")} className="font-bold text-navy underline hover:text-mint-600">{lp.safetyLink}</Link>
+            </span>
+          </p>
         </aside>
       </div>
     </div>
