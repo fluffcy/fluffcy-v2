@@ -1,13 +1,19 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { siteUrl } from "@/lib/stripe";
-import { formatEuro } from "@/lib/listings";
+import { formatEuro, listingChecklist } from "@/lib/listings";
+import { isLocale, localePath, type Locale } from "@/i18n/config";
+import en from "@/i18n/dictionaries/en.json";
+import el from "@/i18n/dictionaries/el.json";
+import ru from "@/i18n/dictionaries/ru.json";
 import { formatRange } from "@/lib/bookings";
 
 // Only the necessary emails (users rarely read email — everything is also on the website).
 // Sent through Brevo's API. Without BREVO_API_KEY they are skipped (logged), never blocking the action.
 
 const FROM = { email: "noreply@fluffcy.com", name: "Fluffcy" };
+// Replies go to a real inbox, so users can simply answer an email when they need help.
+const REPLY_TO = { email: "support@fluffcy.com", name: "Fluffcy" };
 
 function layout(title: string, body: string, cta?: { label: string; url: string }) {
   const button = cta
@@ -28,7 +34,7 @@ export async function sendEmail(to: string, subject: string, html: string) {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({ sender: FROM, to: [{ email: to }], subject, htmlContent: html }),
+      body: JSON.stringify({ sender: FROM, replyTo: REPLY_TO, to: [{ email: to }], subject, htmlContent: html }),
     });
     if (!res.ok) console.error(`[email] Brevo ${res.status}: ${await res.text()}`);
     return res.ok;
@@ -174,7 +180,47 @@ export async function sendUnreadDigests() {
   return sent;
 }
 
-/** Daily: remind carers/vets who verified their email but haven't submitted a listing (day 2 and day 5). */
+const REMINDER_TEXT = {
+  en: {
+    subject: "You're almost done: finish your Fluffcy listing",
+    subjectLate: "Pet owners in Cyprus are looking for carers like you",
+    hi: "Hi",
+    draft: "Your listing <b>“{title}”</b> is saved as a draft. Owners can't see it until you finish these steps:",
+    none: "Your Fluffcy account is ready, but owners can't find you yet. Create your listing: your service, price, a photo and your area. It takes about 10 minutes.",
+    after: "Once you submit, we review it within a day. Reply to this email if anything is unclear and we'll help.",
+    cta: "Continue my listing",
+    ctaNew: "Create my listing",
+  },
+  el: {
+    subject: "Σχεδόν έτοιμο: ολοκλήρωσε την αγγελία σου στο Fluffcy",
+    subjectLate: "Ιδιοκτήτες κατοικιδίων στην Κύπρο ψάχνουν φροντιστές σαν εσένα",
+    hi: "Γεια σου",
+    draft: "Η αγγελία σου <b>«{title}»</b> είναι αποθηκευμένη ως πρόχειρο. Οι ιδιοκτήτες δεν τη βλέπουν μέχρι να ολοκληρώσεις αυτά:",
+    none: "Ο λογαριασμός σου στο Fluffcy είναι έτοιμος, αλλά οι ιδιοκτήτες δεν μπορούν να σε βρουν ακόμα. Δημιούργησε την αγγελία σου: υπηρεσία, τιμή, μία φωτογραφία και περιοχή. Θέλει περίπου 10 λεπτά.",
+    after: "Μόλις την υποβάλεις, την ελέγχουμε μέσα σε μία μέρα. Απάντησε σε αυτό το email αν κάτι δεν είναι ξεκάθαρο και θα σε βοηθήσουμε.",
+    cta: "Συνέχεια της αγγελίας μου",
+    ctaNew: "Δημιουργία αγγελίας",
+  },
+  ru: {
+    subject: "Почти готово: завершите объявление на Fluffcy",
+    subjectLate: "Владельцы питомцев на Кипре ищут таких, как вы",
+    hi: "Здравствуйте,",
+    draft: "Ваше объявление <b>«{title}»</b> сохранено как черновик. Владельцы не увидят его, пока вы не завершите эти шаги:",
+    none: "Ваш аккаунт на Fluffcy готов, но владельцы пока не могут вас найти. Создайте объявление: услуга, цена, фото и район. Это займёт около 10 минут.",
+    after: "После отправки мы проверим его в течение дня. Если что-то непонятно, просто ответьте на это письмо, и мы поможем.",
+    cta: "Продолжить объявление",
+    ctaNew: "Создать объявление",
+  },
+} as const;
+
+/** Which step of the listing editor fixes each missing item. */
+const STEP_FOR = {
+  title: "details", description: "details", price: "details", photos: "photos",
+  location: "location", availability: "availability", questionnaire: "verify", id: "verify",
+} as const;
+
+/** Daily: remind carers/vets who verified their email but haven't submitted a listing (day 2 and day 5).
+ *  In their language, linking to their own draft and naming exactly what is still missing. */
 export async function sendListingReminders() {
   const db = createAdminClient();
   const { data } = await db.rpc("listing_reminder_candidates");
@@ -182,17 +228,44 @@ export async function sendListingReminders() {
   for (const row of (data ?? []) as { user_id: string; first_name: string; kind: string }[]) {
     const to = await emailOf(row.user_id);
     if (!to) continue;
+    const { data: profile } = await db.from("profiles").select("locale, role, sharetribe_user_id").eq("id", row.user_id).single();
+    const locale: Locale = isLocale(profile?.locale ?? undefined) ? (profile!.locale as Locale) : "en";
+    const tx = REMINDER_TEXT[locale];
+    const labels = (locale === "el" ? el : locale === "ru" ? ru : en).listingForm.checklist;
+
+    const { data: draft } = await db
+      .from("listings")
+      .select("id, title, description, price_cents, lat_public, default_weekdays")
+      .eq("provider_id", row.user_id)
+      .eq("status", "draft")
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    let body = esc(tx.none);
+    let url = `${siteUrl()}${localePath(locale, "/dashboard/listings/new")}`;
+    let label: string = tx.ctaNew;
+    if (draft) {
+      const [{ count: photos }, { data: idDoc }, { data: quiz }] = await Promise.all([
+        db.from("listing_photos").select("id", { count: "exact", head: true }).eq("listing_id", draft.id),
+        db.from("id_documents").select("id").eq("user_id", row.user_id).neq("status", "rejected").limit(1).maybeSingle(),
+        db.from("carer_questionnaires").select("user_id").eq("user_id", row.user_id).maybeSingle(),
+      ]);
+      const quizDone = profile?.role !== "carer" ? null : !!profile?.sharetribe_user_id || !!quiz;
+      const checklist = listingChecklist(draft, photos ?? 0, !!idDoc, quizDone);
+      const missing = (Object.keys(checklist) as (keyof typeof STEP_FOR)[]).filter((k) => !checklist[k]);
+      const step = missing.length ? STEP_FOR[missing[0]] : "verify";
+      url = `${siteUrl()}${localePath(locale, `/dashboard/listings/${draft.id}`)}?step=${step}`;
+      label = tx.cta;
+      body =
+        tx.draft.replace("{title}", esc(draft.title || "Fluffcy")) +
+        `<ul style="padding-left:20px">${missing.map((k) => `<li>${esc(labels[k])}</li>`).join("")}</ul>`;
+    }
     const late = row.kind === "listing_reminder_5d";
     const ok = await sendEmail(
       to,
-      late ? "Pet owners in Cyprus are looking for carers like you" : "Finish your Fluffcy listing in 5 minutes",
-      layout(
-        `Hi ${esc(row.first_name)} 🐾`,
-        late
-          ? "Your Fluffcy account is ready, but owners can't find you yet. Create your listing — add your service, price, a few photos and your area — and we'll review it within a day."
-          : "Thanks for joining Fluffcy! The next step is your listing: describe your service, set your price and availability, and add a photo. It only takes a few minutes.",
-        { label: "Create my listing", url: `${siteUrl()}/dashboard/listings/new` },
-      ),
+      late ? tx.subjectLate : tx.subject,
+      layout(`${tx.hi} ${esc(row.first_name)} 🐾`, `${body}<p>${esc(tx.after)}</p>`, { label, url }),
     );
     if (ok) {
       await db.from("email_log").insert({ user_id: row.user_id, kind: row.kind });

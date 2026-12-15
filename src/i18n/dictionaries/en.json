@@ -406,6 +406,8 @@
       }
     },
     "save": "Save",
+    "saveNext": "Save and continue →",
+    "unsavedLeave": "You have unsaved changes. Leave without saving?",
     "saved": "Saved.",
     "next": "Next",
     "back": "Back to my listings",

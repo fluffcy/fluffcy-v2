@@ -91,22 +91,49 @@ export function DetailsForm({
   unitLabel,
   isVet,
   locked,
+  nextHref,
 }: {
   t: F;
   listing: { id: string; title: string; description: string; qualifications: string; price_cents: number | null; booking_mode: BookingMode };
   unitLabel: string;
   isVet: boolean;
   locked: boolean;
+  /** Where to go after a successful save, so typed details are never lost by moving on. */
+  nextHref?: string;
 }) {
+  const router = useRouter();
   const [state, action] = useActionState(saveDetails, initial);
+  useEffect(() => {
+    if (state.ok && nextHref) router.push(nextHref);
+  }, [state, nextHref, router]);
   const [mode, setMode] = useState<BookingMode>(listing.booking_mode);
   // Controlled fields: React clears uncontrolled forms after a submit, which would look like lost data.
   const [title, setTitle] = useState(listing.title);
   const [desc, setDesc] = useState(listing.description);
   const [price, setPrice] = useState(listing.price_cents != null ? String(listing.price_cents / 100) : "");
   const [quals, setQuals] = useState(listing.qualifications);
+  // Warn before a link (e.g. the step tabs) or closing the tab throws away typed details.
+  const [edited, setEdited] = useState(false);
+  const dirty = edited && !locked;
+  useEffect(() => {
+    if (!dirty) return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]");
+      if (a && !window.confirm(t.unsavedLeave)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    const onUnload = (e: BeforeUnloadEvent) => e.preventDefault();
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("beforeunload", onUnload);
+    };
+  }, [dirty, t.unsavedLeave]);
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} onSubmit={() => setEdited(false)} onChange={() => setEdited(true)} className="space-y-5">
       <input type="hidden" name="listing_id" value={listing.id} />
       <fieldset disabled={locked} className="space-y-5 disabled:opacity-60">
         <Field label={t.titleLabel} hint={t.titleHint}>
@@ -147,7 +174,7 @@ export function DetailsForm({
           </fieldset>
         )}
         <Status t={t} state={state} />
-        <SubmitButton>{t.save}</SubmitButton>
+        <SubmitButton>{nextHref ? t.saveNext : t.save}</SubmitButton>
       </fieldset>
     </form>
   );
@@ -253,11 +280,13 @@ export function LocationPicker({
   listingId,
   initial: init,
   locked,
+  nextHref,
 }: {
   t: F;
   listingId: string;
   initial: { address: string; area: string; lat: number | null; lng: number | null };
   locked: boolean;
+  nextHref?: string;
 }) {
   const router = useRouter();
   const [q, setQ] = useState(init.address);
@@ -328,12 +357,15 @@ export function LocationPicker({
             start(async () => {
               const res = await saveLocation(listingId, { address: address || q, area, lat: pos!.lat, lng: pos!.lng });
               setState(res);
-              if (res.ok) router.refresh();
+              if (res.ok) {
+                if (nextHref) router.push(nextHref);
+                else router.refresh();
+              }
             })
           }
           className="rounded-full bg-navy px-6 py-3 font-bold text-white hover:bg-navy-700 disabled:opacity-50"
         >
-          {saving ? "…" : t.save}
+          {saving ? "…" : nextHref ? t.saveNext : t.save}
         </button>
       </fieldset>
     </div>
@@ -349,6 +381,7 @@ export function AvailabilityEditor({
   initial: init,
   locale,
   locked,
+  nextHref,
 }: {
   t: F;
   listingId: string;
@@ -357,6 +390,7 @@ export function AvailabilityEditor({
   initial: { weekdays: number[]; capacity: number; exceptions: { date: string; status: "open" | "blocked" }[] };
   locale: string;
   locked: boolean;
+  nextHref?: string;
 }) {
   const router = useRouter();
   const [weekdays, setWeekdays] = useState<number[]>(init.weekdays);
@@ -386,7 +420,10 @@ export function AvailabilityEditor({
     start(async () => {
       const res = await saveAvailability(listingId, { weekdays, capacity, changes });
       setState(res);
-      if (res.ok) router.refresh();
+      if (res.ok) {
+        if (nextHref) router.push(nextHref);
+        else router.refresh();
+      }
     });
   }
 
@@ -421,7 +458,7 @@ export function AvailabilityEditor({
         </div>
         <Status t={t} state={state} />
         <button type="button" onClick={save} disabled={saving} className="rounded-full bg-navy px-6 py-3 font-bold text-white hover:bg-navy-700 disabled:opacity-50">
-          {saving ? "…" : t.save}
+          {saving ? "…" : nextHref ? t.saveNext : t.save}
         </button>
       </fieldset>
     </div>

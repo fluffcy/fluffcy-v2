@@ -109,6 +109,7 @@ export default async function EditListingPage({ params, searchParams }: PageProp
             unitLabel={t.units[unitFor(listing.service_type)]}
             isVet={profile.role === "vet"}
             locked={locked}
+            nextHref={locked ? undefined : stepHref("photos")}
           />
         )}
         {step === "photos" && (
@@ -119,6 +120,7 @@ export default async function EditListingPage({ params, searchParams }: PageProp
             t={f}
             listingId={id}
             locked={locked}
+            nextHref={locked ? undefined : stepHref("availability")}
             initial={{ address: priv?.address ?? "", area: listing.area ?? "", lat: priv?.lat ?? null, lng: priv?.lng ?? null }}
           />
         )}
@@ -128,6 +130,7 @@ export default async function EditListingPage({ params, searchParams }: PageProp
             listingId={id}
             locale={locale}
             locked={locked}
+            nextHref={locked ? undefined : stepHref("verify")}
             weekdaysLong={t.weekdays.long}
             calendarLabels={{
               weekdaysShort: t.weekdays.short,
@@ -196,7 +199,8 @@ export default async function EditListingPage({ params, searchParams }: PageProp
         )}
       </Card>
 
-      {nextStep && (
+      {/* Steps with a form move on through their own "Save and continue" button, so nothing typed is lost. */}
+      {nextStep && (locked || step === "photos") && (
         <div className="text-right">
           <Link href={stepHref(nextStep)} className="font-semibold text-navy underline">{f.next}: {f.steps[nextStep]} →</Link>
         </div>
