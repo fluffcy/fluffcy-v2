@@ -207,7 +207,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
         <h2 className="text-lg font-bold text-navy">{bt.priceTitle}</h2>
         <dl className="mt-3 space-y-2 text-sm">
           <div className="flex justify-between"><dt>{bt.subtotal.replace("{qty}", String(b.quantity)).replace("{price}", `${formatEuro(b.unit_price_cents, locale)} ${t.units[unit]}`)}</dt><dd>{formatEuro(b.subtotal_cents, locale)}</dd></div>
-          {isOwner && <div className="flex justify-between text-muted"><dt>{bt.serviceFee.replace("{pct}", String(Number(b.service_fee_pct)))}</dt><dd>{formatEuro(b.service_fee_cents, locale)}</dd></div>}
+          {isOwner && <div className="flex justify-between text-muted"><dt>{b.service_fee_cents > Math.round((b.subtotal_cents * Number(b.service_fee_pct)) / 100) ? bt.serviceFeeMin.replace("{min}", formatEuro(b.service_fee_cents, locale)) : bt.serviceFee.replace("{pct}", String(Number(b.service_fee_pct)))}</dt><dd>{formatEuro(b.service_fee_cents, locale)}</dd></div>}
           {isOwner && <div className="flex justify-between border-t border-cream-200 pt-2 font-extrabold text-navy"><dt>{bt.total}</dt><dd>{formatEuro(b.total_cents, locale)}</dd></div>}
           {isProvider && <div className="flex justify-between border-t border-cream-200 pt-2 font-extrabold text-navy"><dt>{bt.yourPayout}</dt><dd>{formatEuro(b.payout_cents, locale)}</dd></div>}
         </dl>

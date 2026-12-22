@@ -99,7 +99,7 @@ export async function payBooking(form: FormData) {
       locale: "auto", // Stripe follows the browser language (Greek/Russian supported)
       line_items: [
         { quantity: 1, price_data: { currency: "eur", unit_amount: b.subtotal_cents, product_data: { name: title, description: formatRange(b.start_date, b.end_date) } } },
-        { quantity: 1, price_data: { currency: "eur", unit_amount: b.service_fee_cents, product_data: { name: `Fluffcy service fee (${Number(b.service_fee_pct)}%)` } } },
+        { quantity: 1, price_data: { currency: "eur", unit_amount: b.service_fee_cents, product_data: { name: b.service_fee_cents > Math.round((b.subtotal_cents * Number(b.service_fee_pct)) / 100) ? "Fluffcy service fee (minimum)" : `Fluffcy service fee (${Number(b.service_fee_pct)}%)` } } },
       ],
       payment_intent_data: { transfer_group: b.id, metadata: { booking_id: b.id }, description: `Fluffcy booking ${b.id}` },
       metadata: { booking_id: b.id },
