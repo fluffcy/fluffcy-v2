@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.admin.nav.settings, robots: { index: false } };
 }
 
-const KEYS = ["service_fee_pct", "commission_pct", "request_expiry_hours", "payment_expiry_hours", "payout_delay_hours"] as const;
+const KEYS = ["service_fee_pct", "min_service_fee_eur", "commission_pct", "request_expiry_hours", "payment_expiry_hours", "payout_delay_hours"] as const;
 
 export default async function AdminSettingsPage({ searchParams }: PageProps<"/[lang]/admin/settings">) {
   const { t, locale } = await getI18n();

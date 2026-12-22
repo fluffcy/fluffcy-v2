@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { landingSource, SOURCE_COOKIE, SOURCE_MAX_AGE, type VisitSource } from "@/lib/source";
 
 // Meta Pixel, loaded only after the visitor accepts cookies (EU rules).
 // Without NEXT_PUBLIC_META_PIXEL_ID nothing loads and no banner is shown.
@@ -11,6 +12,12 @@ import type { Dictionary } from "@/i18n/dictionaries";
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const CONSENT_KEY = "fluffcy-consent";
 const EVENT_COOKIE = "fl_ev"; // same name as in lib/tracking.ts
+// Where this tab first landed from (kept in memory only; saved as a cookie only after consent).
+let landing: VisitSource | null | undefined;
+function keepSource() {
+  if (document.cookie.split("; ").some((c) => c.startsWith(`${SOURCE_COOKIE}=`))) return;
+  if (landing) document.cookie = `${SOURCE_COOKIE}=${encodeURIComponent(JSON.stringify(landing))}; Max-Age=${SOURCE_MAX_AGE}; path=/; SameSite=Lax`;
+}
 const STANDARD = new Set(["PageView", "CompleteRegistration", "SubmitApplication", "Purchase", "Lead"]);
 
 type Fbq = ((...args: unknown[]) => void) & {
@@ -68,6 +75,7 @@ export function Tracking({ t, privacyHref }: { t: Dictionary["cookies"]; privacy
 
   useEffect(() => {
     // Read the saved choice once, after hydration (localStorage isn't available on the server).
+    if (landing === undefined) landing = landingSource(location.href, document.referrer);
     const saved = localStorage.getItem(CONSENT_KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setConsent(saved === "granted" || saved === "denied" ? saved : null);
@@ -77,6 +85,7 @@ export function Tracking({ t, privacyHref }: { t: Dictionary["cookies"]; privacy
     if (consent === undefined) return;
     const queued = takeQueuedEvent(); // always cleared, sent only with consent
     if (!PIXEL_ID || consent !== "granted") return;
+    keepSource();
     loadPixel(PIXEL_ID);
     send("PageView");
     if (queued?.name) send(queued.name, queued.params);

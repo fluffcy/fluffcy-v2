@@ -50,12 +50,15 @@ export function quote(opts: {
   unitsPerDay: number;
   priceCents: number;
   feePct: number;
+  /** Smallest fee per booking, in cents (the `min_service_fee_eur` setting × 100). */
+  minFeeCents?: number;
 }) {
   const days = bookingDays(opts.service, opts.start, opts.end).length;
   const quantity = opts.service === "boarding" ? days : days * opts.unitsPerDay;
   const subtotal = quantity * opts.priceCents;
-  const fee = Math.round((subtotal * opts.feePct) / 100);
-  return { days, quantity, subtotal, fee, total: subtotal + fee };
+  const pctFee = Math.round((subtotal * opts.feePct) / 100);
+  const fee = subtotal > 0 ? Math.max(pctFee, opts.minFeeCents ?? 0) : 0;
+  return { days, quantity, subtotal, fee, minApplied: fee > pctFee, total: subtotal + fee };
 }
 
 /** "Mon 14 Dec" or "14–18 Dec 2026" style ranges. */

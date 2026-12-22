@@ -1,6 +1,6 @@
 # Terms of service
 
-*Last updated: December 11, 2026*
+*Last updated: December 22, 2026*
 
 Welcome to Fluffcy. These Terms of Service ("Terms") govern your use of the fluffcy.com website and marketplace platform operated by Fluffcy ("we", "us", or "our").
 
@@ -41,7 +41,7 @@ You are responsible for all activity that occurs under your account.
 
 ## 5. Fees and payments
 
-- **Customer service fee:** A 7% service fee is added to the booking price. This fee is non-refundable for cancellations made less than 7 days before the booking start date.
+- **Customer service fee:** A service fee of 10% of the booking price, with a minimum of €2 per booking, is added to the booking price. Bookings requested before 22 December 2026 keep the fee shown when they were requested (7%). This fee is non-refundable for cancellations made less than 7 days before the booking start date.
 - **Provider commission:** currently 0% — providers receive the full listed price.
 - All payments are processed in EUR through Stripe. Fluffcy does not store your payment card details.
 
@@ -59,7 +59,7 @@ You are responsible for all activity that occurs under your account.
 - **1 to 2 days before the service:** 50% refund to customer, 50% payout to provider.
 - **On the day of service or no-show:** no refund to customer, 100% payout to provider.
 
-The customer service fee (7%) is non-refundable for cancellations made less than 7 days before the booking.
+The customer service fee (10%, minimum €2) is non-refundable for cancellations made less than 7 days before the booking.
 
 **If the provider cancels** a paid booking, for any reason, the customer receives a full refund, including the service fee. Contact us at [support@fluffcy.com](mailto:support@fluffcy.com) and we will also help you find another provider.
 

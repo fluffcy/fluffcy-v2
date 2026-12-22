@@ -29,12 +29,13 @@ export default async function BookPage({ params }: PageProps<"/[lang]/listings/[
 
   const today = cyprusToday();
   const until = new Date(Date.parse(`${today}T00:00:00Z`) + 200 * 86_400_000).toISOString().slice(0, 10);
-  const [{ data: exceptions }, { data: booked }, { data: pets }, { data: providerRows }, { data: fee }] = await Promise.all([
+  const [{ data: exceptions }, { data: booked }, { data: pets }, { data: providerRows }, { data: fee }, { data: minFee }] = await Promise.all([
     supabase.from("listing_availability").select("date, status").eq("listing_id", id).gte("date", today),
     supabase.rpc("listing_booked_days", { lid: id, from_date: today, to_date: until }),
     supabase.from("pets").select("id, name, species").eq("owner_id", profile.id).order("created_at"),
     supabase.rpc("public_profile", { pid: listing.provider_id }),
     supabase.rpc("setting_num", { k: "service_fee_pct" }),
+    supabase.rpc("setting_num", { k: "min_service_fee_eur" }),
   ]);
   // Fully booked days count as unavailable.
   const blocked = [
@@ -58,7 +59,8 @@ export default async function BookPage({ params }: PageProps<"/[lang]/listings/[
         unitLabel={t.units[unit]}
         unitsWord={t.unitsPlural[unit]}
         priceCents={listing.price_cents ?? 0}
-        feePct={Number(fee ?? 7)}
+        feePct={Number(fee ?? 10)}
+        minFeeCents={Math.round(Number(minFee ?? 0) * 100)}
         weekdays={listing.default_weekdays}
         blocked={blocked}
         today={today}
@@ -69,7 +71,7 @@ export default async function BookPage({ params }: PageProps<"/[lang]/listings/[
         labels={{
           startDate: b.startDate, endDate: b.endDate, checkIn: b.checkIn, checkOut: b.checkOut, perDay: b.perDay,
           pets: b.pets, noPets: b.noPets, addPet: b.addPet, note: b.note, notePlaceholder: b.notePlaceholder,
-          priceTitle: b.priceTitle, subtotal: b.subtotal, serviceFee: b.serviceFee, total: b.total, payNote: b.payNote,
+          priceTitle: b.priceTitle, subtotal: b.subtotal, serviceFee: b.serviceFee, serviceFeeMin: b.serviceFeeMin, total: b.total, payNote: b.payNote,
           send: b.send, unavailableDays: b.unavailableDays, errors: b.errors,
         }}
         calendarLabels={{

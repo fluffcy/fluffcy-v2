@@ -239,6 +239,7 @@ export async function adminPayCarerNow(form: FormData) {
 // ---------- Settings ----------
 const SETTING_RULES: Record<string, [number, number]> = {
   service_fee_pct: [0, 30],
+  min_service_fee_eur: [0, 20],
   commission_pct: [0, 50],
   request_expiry_hours: [1, 336],
   payment_expiry_hours: [1, 336],

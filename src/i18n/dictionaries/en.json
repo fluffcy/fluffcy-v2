@@ -90,7 +90,7 @@
       },
       {
         "title": "Pay securely",
-        "text": "Once the carer accepts, pay online. A 7% service fee keeps Fluffcy running."
+        "text": "Once the carer accepts, pay online. A 10% service fee (minimum €2) keeps Fluffcy running."
       },
       {
         "title": "Relax & review",
@@ -391,7 +391,7 @@
     "description": "Description",
     "descriptionHint": "Tell owners about yourself, your experience and what's included. At least 50 characters.",
     "price": "Price (€)",
-    "priceHint": "What you receive {unit}. Owners pay a 7% service fee on top.",
+    "priceHint": "What you receive {unit}. Owners pay a 10% service fee (minimum €2) on top.",
     "qualifications": "Qualifications & certificates",
     "qualificationsHint": "First aid, training courses, licences, years of experience…",
     "bookingMode": "How do owners book you?",
@@ -515,7 +515,7 @@
     "enquire": "Send an enquiry",
     "comingSoon": "Online booking opens very soon — message the carer in the meantime.",
     "preview": "Preview — this listing is not public yet.",
-    "feeNote": "+ 7% service fee",
+    "feeNote": "+ 10% service fee (min €2)",
     "safetyNote": "Every carer on Fluffcy has uploaded an ID, answered our pet care questionnaire and been approved by our team.",
     "safetyLink": "Trust & safety"
   },
@@ -647,6 +647,7 @@
       "title": "Fees & timings",
       "intro": "Changes apply to new bookings only — existing bookings keep the fee they were made with.",
       "service_fee_pct": "Service fee paid by owners (%)",
+      "min_service_fee_eur": "Minimum service fee per booking (€). If you change the fee, the texts on the site and in the terms still say 10% / €2: ask for them to be updated.",
       "commission_pct": "Commission taken from carers (%)",
       "request_expiry_hours": "Carer must reply within (hours)",
       "payment_expiry_hours": "Owner must pay within (hours)",
@@ -713,7 +714,7 @@
     "inMapArea": "Showing listings in the map area.",
     "clearMapArea": "Show all of Cyprus",
     "view": "View",
-    "feeNote": "Prices exclude the 7% service fee.",
+    "feeNote": "Prices exclude the 10% service fee (minimum €2 per booking).",
     "enquiry": "Enquiries"
   },
   "districts": {
@@ -763,6 +764,7 @@
     "priceTitle": "Price",
     "subtotal": "{qty} × {price}",
     "serviceFee": "Fluffcy service fee ({pct}%)",
+    "serviceFeeMin": "Fluffcy service fee (minimum {min})",
     "total": "Total",
     "payNote": "You won't pay anything now. You'll pay securely online once {name} accepts.",
     "send": "Send request",

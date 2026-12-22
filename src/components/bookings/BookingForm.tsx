@@ -23,6 +23,7 @@ export type BookingFormLabels = {
   priceTitle: string;
   subtotal: string;
   serviceFee: string;
+  serviceFeeMin: string;
   total: string;
   payNote: string;
   send: string;
@@ -37,6 +38,7 @@ export function BookingForm({
   unitsWord,
   priceCents,
   feePct,
+  minFeeCents = 0,
   weekdays,
   blocked,
   today,
@@ -53,6 +55,7 @@ export function BookingForm({
   unitsWord: string;
   priceCents: number;
   feePct: number;
+  minFeeCents?: number;
   weekdays: number[];
   /** Exceptions + fully booked days */
   blocked: { date: string; status: "open" | "blocked" }[];
@@ -77,7 +80,7 @@ export function BookingForm({
   const validRange = !!start && !!endDate && (boarding ? endDate > start : endDate >= start);
   const days = validRange ? bookingDays(service, start, endDate) : [];
   const unavailable = days.filter((d) => !isAvailable(d, weekdays, exceptions));
-  const q = validRange ? quote({ service, start, end: endDate, unitsPerDay: units, priceCents, feePct }) : null;
+  const q = validRange ? quote({ service, start, end: endDate, unitsPerDay: units, priceCents, feePct, minFeeCents }) : null;
   const canSend = validRange && unavailable.length === 0 && chosenPets.length > 0 && days.length <= 61;
 
   return (
@@ -143,7 +146,7 @@ export function BookingForm({
               <dd>{formatEuro(q?.subtotal ?? 0, locale)}</dd>
             </div>
             <div className="flex justify-between text-muted">
-              <dt>{labels.serviceFee.replace("{pct}", String(feePct))}</dt>
+              <dt>{q?.minApplied ? labels.serviceFeeMin.replace("{min}", formatEuro(minFeeCents, locale)) : labels.serviceFee.replace("{pct}", String(feePct))}</dt>
               <dd>{formatEuro(q?.fee ?? 0, locale)}</dd>
             </div>
             <div className="flex justify-between border-t border-cream-200 pt-2 text-base font-extrabold text-navy">

@@ -8,6 +8,8 @@ import { homeFor, safeNext } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { addBrevoContact } from "@/lib/email";
 import { queueEvent } from "@/lib/tracking";
+import { cookies } from "next/headers";
+import { readSource, SOURCE_COOKIE } from "@/lib/source";
 import type { AuthErrorKey, FormState } from "./types";
 
 const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -74,7 +76,7 @@ export async function signup(_prev: FormState, form: FormData): Promise<FormStat
     password: d.password,
     options: {
       emailRedirectTo: confirmUrl(),
-      data: { full_name: d.full_name, phone: d.phone, role: d.role, locale },
+      data: { full_name: d.full_name, phone: d.phone, role: d.role, locale, source: readSource((await cookies()).get(SOURCE_COOKIE)?.value) },
     },
   });
   if (error) return { error: mapError(error), values };

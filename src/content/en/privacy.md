@@ -71,7 +71,7 @@ We retain your personal information for as long as your account is active or as 
 
 We use essential cookies to keep you logged in and to make the website work. These are always on.
 
-With your permission, we also use cookies from Meta (Facebook) to measure how our advertising performs. They are only set if you tap **Accept** on the cookie banner. You can change your choice at any time with **Cookie settings** at the bottom of every page.
+With your permission, we also use cookies from Meta (Facebook) to measure how our advertising performs. They are only set if you tap **Accept** on the cookie banner. In that case we also keep a small Fluffcy cookie for up to 90 days that remembers which ad, post or website first brought you to us, and we save that with your account if you sign up. You can change your choice at any time with **Cookie settings** at the bottom of every page.
 
 ## Children's privacy
 
