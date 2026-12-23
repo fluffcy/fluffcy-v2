@@ -353,7 +353,9 @@
     "view": "View",
     "pendingNote": "Our team is reviewing this listing. You'll be able to accept bookings once it's live.",
     "rejectedNote": "Please update your listing and submit it again. Note from our team:",
-    "payouts": "Payouts"
+    "payouts": "Payouts",
+    "petsBanner": "Do you have pets at home? Owners can now filter by this.",
+    "petsBannerCta": "Answer"
   },
   "units": {
     "visit": "per visit",
@@ -513,6 +515,12 @@
       "agree": "In an emergency I will contact the owner straight away, and a vet if needed, and always follow the owner's care instructions.",
       "save": "Save answers",
       "saved": "Saved."
+    },
+    "ownPets": "Do you have pets of your own at home?",
+    "ownPetsHint": "Some owners need a home without other pets, others love company for theirs.",
+    "ownPetsOptions": {
+      "no": "No",
+      "yes": "Yes"
     }
   },
   "listingPage": {
@@ -531,7 +539,9 @@
     "preview": "Preview — this listing is not public yet.",
     "feeNote": "+ 10% service fee (min €2)",
     "safetyNote": "Every carer on Fluffcy has uploaded an ID, answered our pet care questionnaire and been approved by our team.",
-    "safetyLink": "Trust & safety"
+    "safetyLink": "Trust & safety",
+    "hasPets": "Has pets of their own",
+    "noPets": "No other pets at home"
   },
   "admin": {
     "title": "Admin",
@@ -729,7 +739,13 @@
     "clearMapArea": "Show all of Cyprus",
     "view": "View",
     "feeNote": "Prices exclude the 10% service fee (minimum €2 per booking).",
-    "enquiry": "Enquiries"
+    "enquiry": "Enquiries",
+    "ownPets": "Sitter's own pets",
+    "anyOwnPets": "Doesn't matter",
+    "ownPetsOptions": {
+      "no": "No other pets",
+      "yes": "Has pets too"
+    }
   },
   "districts": {
     "Nicosia": "Nicosia",

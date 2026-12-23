@@ -19,6 +19,8 @@ export type Listing = {
   lng_public: number | null;
   default_weekdays: number[];
   daily_capacity: number;
+  /** Carer has pets at home; null = not answered yet (or a vet) */
+  has_own_pets: boolean | null;
   status: ListingStatus;
   rejection_reason: string | null;
   submitted_at: string | null;
@@ -26,7 +28,7 @@ export type Listing = {
 };
 
 export const LISTING_COLUMNS =
-  "id, provider_id, service_type, title, description, qualifications, price_cents, booking_mode, area, lat_public, lng_public, default_weekdays, daily_capacity, status, rejection_reason, submitted_at, created_at";
+  "id, provider_id, service_type, title, description, qualifications, price_cents, booking_mode, area, lat_public, lng_public, default_weekdays, daily_capacity, has_own_pets, status, rejection_reason, submitted_at, created_at";
 
 export const MAX_PHOTOS = 10;
 export const MIN_DESCRIPTION = 50;

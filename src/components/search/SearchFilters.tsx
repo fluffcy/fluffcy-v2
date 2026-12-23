@@ -16,6 +16,8 @@ export type FilterLabels = {
   priceMin: string;
   priceMax: string;
   sort: string;
+  ownPets: string;
+  anyOwnPets: string;
   clear: string;
   apply: string;
   filters: string;
@@ -26,11 +28,14 @@ export function SearchFilters({
   labels,
   services,
   districts,
+  ownPets,
   sorts,
 }: {
   labels: FilterLabels;
   services: Option[];
   districts: Option[];
+  /** Empty = hide this filter */
+  ownPets: Option[];
   sorts: Option[];
 }) {
   const router = useRouter();
@@ -63,7 +68,7 @@ export function SearchFilters({
       </select>
     </label>
   );
-  const active = ["service", "district", "area", "price_min", "price_max", "bbox"].filter((k) => sp.get(k)).length;
+  const active = ["service", "district", "area", "price_min", "price_max", "own_pets", "bbox"].filter((k) => sp.get(k)).length;
 
   return (
     <div className={`rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-200 ${pending ? "opacity-70" : ""}`}>
@@ -73,7 +78,7 @@ export function SearchFilters({
       </button>
       <form
         onSubmit={(e) => { e.preventDefault(); applyText(); setOpen(false); }}
-        className={`${open ? "mt-4 grid" : "hidden"} gap-3 md:mt-0 md:grid md:grid-cols-[1.2fr_1fr_1.2fr_0.6fr_0.6fr_1fr_auto] md:items-end`}
+        className={`${open ? "mt-4 grid" : "hidden"} gap-3 md:mt-0 md:grid md:items-end ${ownPets.length ? "md:grid-cols-4 xl:grid-cols-[1.2fr_1fr_1.2fr_1.1fr_0.6fr_0.6fr_1fr_auto]" : "md:grid-cols-[1.2fr_1fr_1.2fr_0.6fr_0.6fr_1fr_auto]"}`}
       >
         {select("service", sp.get("service") ?? "", services, labels.anyService, labels.service)}
         {select("district", sp.get("district") ?? "", districts, labels.anyDistrict, labels.district)}
@@ -81,6 +86,7 @@ export function SearchFilters({
           <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-muted">{labels.area}</span>
           <input value={area} onChange={(e) => setArea(e.target.value)} placeholder={labels.areaPlaceholder} maxLength={60} className={`${inputClass} py-2.5`} />
         </label>
+        {ownPets.length > 0 && select("own_pets", sp.get("own_pets") ?? "", ownPets, labels.anyOwnPets, labels.ownPets)}
         <label className="block">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-muted">{labels.priceMin}</span>
           <input value={min} onChange={(e) => setMin(e.target.value)} inputMode="decimal" placeholder="0" className={`${inputClass} py-2.5`} />

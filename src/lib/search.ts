@@ -8,12 +8,16 @@ export const DISTRICTS = ["Nicosia", "Limassol", "Larnaca", "Paphos", "Famagusta
 export const SORTS = ["newest", "price_asc", "price_desc"] as const;
 export type Sort = (typeof SORTS)[number];
 
+export const PET_FILTERS = ["no", "yes"] as const;
+
 export type SearchFilters = {
   service?: ServiceCode;
   district?: (typeof DISTRICTS)[number];
   area?: string;
   priceMin?: number; // cents
   priceMax?: number; // cents
+  /** Does the sitter have pets of their own? */
+  ownPets?: (typeof PET_FILTERS)[number];
   sort: Sort;
   /** Map area: [south, west, north, east] */
   bbox?: [number, number, number, number];
@@ -44,6 +48,7 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
   const district = DISTRICTS.find((d) => d.toLowerCase() === one("district").toLowerCase());
   const area = one("area").slice(0, 60) || undefined;
   const sort = (SORTS as readonly string[]).includes(one("sort")) ? (one("sort") as Sort) : "newest";
+  const ownPets = PET_FILTERS.find((p) => p === one("own_pets"));
   const b = one("bbox").split(",").map(Number);
   const bbox =
     b.length === 4 && b.every(Number.isFinite) && b[0] < b[2] && b[1] < b[3]
@@ -54,11 +59,20 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
           Math.min(b[3], CYPRUS.maxLng + 1),
         ] as [number, number, number, number])
       : undefined;
-  return { service, district, area, priceMin: euros("price_min"), priceMax: euros("price_max"), sort, bbox };
+  return { service, district, area, priceMin: euros("price_min"), priceMax: euros("price_max"), ownPets, sort, bbox };
 }
 
 /** Escape % and _ so typed text is matched literally. */
 const like = (s: string) => `%${s.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+
+/** The "own pets" filter only appears once at least one carer has answered, so it never leads to an empty page. */
+export async function hasPetAnswers(): Promise<boolean> {
+  "use cache";
+  cacheTag("listings");
+  cacheLife("minutes");
+  const { data } = await createPublicClient().from("listings").select("id").eq("status", "published").not("has_own_pets", "is", null).limit(1);
+  return !!data?.length;
+}
 
 /**
  * Published listings matching the filters. Cached for a few minutes and refreshed
@@ -80,6 +94,7 @@ export async function searchListings(f: SearchFilters): Promise<SearchResult[]> 
   if (f.area) q = q.ilike("area", like(f.area));
   if (f.priceMin != null) q = q.gte("price_cents", f.priceMin);
   if (f.priceMax != null) q = q.lte("price_cents", f.priceMax);
+  if (f.ownPets) q = q.eq("has_own_pets", f.ownPets === "yes");
   if (f.bbox) {
     const [s, w, n, e] = f.bbox;
     q = q.gte("lat_public", s).lte("lat_public", n).gte("lng_public", w).lte("lng_public", e);

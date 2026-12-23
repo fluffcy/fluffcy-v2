@@ -94,7 +94,7 @@ export function DetailsForm({
   nextHref,
 }: {
   t: F;
-  listing: { id: string; title: string; description: string; qualifications: string; price_cents: number | null; booking_mode: BookingMode };
+  listing: { id: string; title: string; description: string; qualifications: string; price_cents: number | null; booking_mode: BookingMode; has_own_pets: boolean | null };
   unitLabel: string;
   isVet: boolean;
   locked: boolean;
@@ -115,6 +115,7 @@ export function DetailsForm({
   const [title, setTitle] = useState(listing.title);
   const [desc, setDesc] = useState(listing.description);
   const [price, setPrice] = useState(listing.price_cents != null ? String(listing.price_cents / 100) : "");
+  const [ownPets, setOwnPets] = useState(listing.has_own_pets === null ? "" : listing.has_own_pets ? "yes" : "no");
   const [quals, setQuals] = useState(listing.qualifications);
   // Warn before a link (e.g. the step tabs) or closing the tab throws away typed details.
   const [edited, setEdited] = useState(false);
@@ -163,6 +164,20 @@ export function DetailsForm({
         <Field label={t.qualifications} hint={t.qualificationsHint}>
           <textarea name="qualifications" rows={4} maxLength={2000} value={quals} onChange={(e) => setQuals(e.target.value)} className={inputClass} />
         </Field>
+        {!isVet && (
+          <fieldset>
+            <legend className="mb-1.5 text-sm font-semibold text-navy">{t.ownPets}</legend>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {(["no", "yes"] as const).map((v) => (
+                <label key={v} className="flex cursor-pointer items-center gap-2 py-1">
+                  <input type="radio" name="has_own_pets" value={v} required checked={ownPets === v} onChange={() => setOwnPets(v)} className="h-5 w-5 accent-mint-600" />
+                  {t.ownPetsOptions[v]}
+                </label>
+              ))}
+            </div>
+            <p className="mt-1 text-xs text-muted">{t.ownPetsHint}</p>
+          </fieldset>
+        )}
         {isVet && (
           <fieldset>
             <legend className="mb-2 text-sm font-semibold text-navy">{t.bookingMode}</legend>

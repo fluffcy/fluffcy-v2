@@ -27,9 +27,12 @@ export default async function DashboardPage() {
   const stripeReady = !!stripeState?.stripe_charges_enabled && !!stripeState?.stripe_payouts_enabled;
   const { data: listings } = await supabase
     .from("listings")
-    .select("id, title, service_type, price_cents, status, rejection_reason, listing_photos(storage_path, position)")
+    .select("id, title, service_type, price_cents, status, rejection_reason, has_own_pets, listing_photos(storage_path, position)")
     .eq("provider_id", profile.id)
     .order("created_at", { ascending: false });
+
+  // Older listings were made before we asked about the carer's own pets.
+  const askPets = profile.role === "carer" ? listings?.find((l) => l.status === "published" && l.has_own_pets === null) : undefined;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-12">
@@ -46,6 +49,12 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#635BFF]/10 p-4 ring-1 ring-[#635BFF]/30">
           <p className="font-semibold text-navy">💳 {t.payouts.banner}</p>
           <Link href={href("/dashboard/payouts")} className="rounded-full bg-[#635BFF] px-4 py-2 text-sm font-bold text-white">{t.payouts.bannerCta}</Link>
+        </div>
+      )}
+      {askPets && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-mint-100 p-4 ring-1 ring-mint">
+          <p className="font-semibold text-navy">🐾 {t.dashboard.petsBanner}</p>
+          <Link href={`${href(`/dashboard/listings/${askPets.id}`)}?step=details`} className="rounded-full bg-navy px-4 py-2 text-sm font-bold text-white">{t.dashboard.petsBannerCta}</Link>
         </div>
       )}
       <div className="flex flex-wrap gap-3 text-sm font-semibold">

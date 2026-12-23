@@ -84,6 +84,7 @@ const detailsSchema = z.object({
     .transform((v) => (v === "" ? null : Math.round(Number(v.replace(",", ".")) * 100)))
     .refine((v) => v === null || (Number.isFinite(v) && v >= 100 && v <= 1_000_000)),
   booking_mode: z.enum(["request_and_pay", "enquiry_only"]).optional(),
+  has_own_pets: z.enum(["yes", "no"]).optional(),
 });
 
 export async function saveDetails(_prev: ListingFormState, form: FormData): Promise<ListingFormState> {
@@ -97,15 +98,21 @@ export async function saveDetails(_prev: ListingFormState, form: FormData): Prom
     qualifications: form.get("qualifications") ?? "",
     price: form.get("price") ?? "",
     booking_mode: form.get("booking_mode") ?? undefined,
+    has_own_pets: form.get("has_own_pets") ?? undefined,
   });
   if (!parsed.success) return { error: "invalid" };
-  const { price, ...rest } = parsed.data;
+  const { price, has_own_pets, ...rest } = parsed.data;
 
   const { error } = await own.supabase
     .from("listings")
     .update({ ...rest, price_cents: price })
     .eq("id", own.listing.id);
   if (error) return { error: error.message.includes("Enquiry-only") ? "notAllowed" : "generic" };
+  // It's about the person, so one answer covers all of their listings.
+  if (has_own_pets) {
+    const { error: petsError } = await own.supabase.from("listings").update({ has_own_pets: has_own_pets === "yes" }).eq("provider_id", own.userId);
+    if (petsError) return { error: "generic" };
+  }
   refreshSearch();
   return { ok: true };
 }

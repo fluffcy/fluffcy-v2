@@ -84,6 +84,11 @@ export function ListingView({
               ) : lp.by.replace("{name}", provider.first_name))}
               {provider && <> · {lp.memberSince.replace("{year}", String(new Date(provider.member_since).getFullYear()))}</>}
             </p>
+            {listing.has_own_pets !== null && (
+              <p className="mt-3 inline-block rounded-full bg-mint-100 px-3 py-1 text-sm font-semibold text-navy">
+                {listing.has_own_pets ? `🐾 ${lp.hasPets}` : `🏡 ${lp.noPets}`}
+              </p>
+            )}
           </div>
 
           <Card>

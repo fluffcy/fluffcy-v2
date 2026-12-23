@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getI18n } from "@/i18n/dictionaries";
 import { SERVICE_TYPES } from "@/lib/services";
 import { formatEuro, photoUrl, unitFor } from "@/lib/listings";
-import { DISTRICTS, SORTS, parseFilters, searchListings } from "@/lib/search";
+import { DISTRICTS, PET_FILTERS, SORTS, hasPetAnswers, parseFilters, searchListings } from "@/lib/search";
 import { SearchFilters } from "@/components/search/SearchFilters";
 import { SearchResults, type ResultCard } from "@/components/search/SearchResults";
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SearchPage({ searchParams }: PageProps<"/[lang]/search">) {
   const { t, locale, href } = await getI18n();
   const filters = parseFilters(await searchParams);
-  const results = await searchListings(filters);
+  const [results, petAnswers] = await Promise.all([searchListings(filters), hasPetAnswers()]);
   const s = t.search;
 
   const cards: ResultCard[] = results.map((r) => {
@@ -49,10 +49,11 @@ export default async function SearchPage({ searchParams }: PageProps<"/[lang]/se
         labels={{
           service: s.service, anyService: s.anyService, district: s.district, anyDistrict: s.anyDistrict,
           area: s.area, areaPlaceholder: s.areaPlaceholder, priceMin: s.priceMin, priceMax: s.priceMax,
-          sort: s.sort, clear: s.clear, apply: s.apply, filters: s.filters,
+          sort: s.sort, ownPets: s.ownPets, anyOwnPets: s.anyOwnPets, clear: s.clear, apply: s.apply, filters: s.filters,
         }}
         services={SERVICE_TYPES.map((x) => ({ value: x.code, label: `${x.icon} ${t.services[x.code].name}` }))}
         districts={DISTRICTS.map((d) => ({ value: d, label: t.districts[d] }))}
+        ownPets={petAnswers || filters.ownPets ? PET_FILTERS.map((p) => ({ value: p, label: s.ownPetsOptions[p] })) : []}
         sorts={SORTS.map((x) => ({ value: x, label: s.sortOptions[x] }))}
       />
       <SearchResults
