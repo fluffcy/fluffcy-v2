@@ -6,7 +6,7 @@ Whether you need someone to walk your dog in Limassol, look after your cat in Ni
 
 ## Our story
 
-A few years ago I had a trip I couldn't cancel, and a dog who had never spent a night without me. I asked friends and neighbours, scrolled through Facebook groups and called every number I could find. Some people never replied. Others I simply didn't know well enough to trust with my best friend. In the end I nearly cancelled the trip.
+A few years ago I had a trip I couldn't cancel, and a dog who had never spent a night without me. I asked friends and neighbours, scrolled through Facebook groups and called every number I could find. Some people never replied. In the end I nearly cancelled the trip.
 
 I knew I wasn't the only one. Cyprus is full of people who love their animals: families, people who moved here from abroad, people with rescued street cats, people working long hours. And there are just as many kind, experienced animal lovers who would happily look after a pet. They just had no easy way to find each other.
 
@@ -24,4 +24,4 @@ Every booking on Fluffcy means one more pet that's safe and happy, one more owne
 
 ## Contact
 
-Questions? Send us a message through the site once you've signed up.
+Questions? [Write to us](/contact), no account needed. We're happy to help.

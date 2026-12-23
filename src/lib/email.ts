@@ -24,7 +24,7 @@ function layout(title: string, body: string, cta?: { label: string; url: string 
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-export async function sendEmail(to: string, subject: string, html: string) {
+export async function sendEmail(to: string, subject: string, html: string, replyTo: { email: string; name?: string } = REPLY_TO) {
   const key = process.env.BREVO_API_KEY;
   if (!key) {
     console.info(`[email skipped — no BREVO_API_KEY] ${subject} → ${to.replace(/(.).+@/, "$1…@")}`);
@@ -34,7 +34,7 @@ export async function sendEmail(to: string, subject: string, html: string) {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify({ sender: FROM, replyTo: REPLY_TO, to: [{ email: to }], subject, htmlContent: html }),
+      body: JSON.stringify({ sender: FROM, replyTo, to: [{ email: to }], subject, htmlContent: html }),
     });
     if (!res.ok) console.error(`[email] Brevo ${res.status}: ${await res.text()}`);
     return res.ok;
@@ -85,6 +85,26 @@ export async function removeBrevoContact(email: string) {
   } catch (e) {
     console.error("[brevo] remove contact failed", e);
   }
+}
+
+/** Contact form → our support inbox. Answering the email answers the person who wrote. */
+export async function sendContactMessage(m: {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+  locale: string;
+  account: { id: string; email: string; role: string } | null;
+}) {
+  const row = (k: string, v: string) => `<p style="margin:0 0 6px"><strong>${k}:</strong> ${esc(v)}</p>`;
+  const body =
+    row("From", `${m.name} <${m.email}>`) +
+    row("Topic", m.topic) +
+    row("Language", m.locale) +
+    row("Account", m.account ? `${m.account.role}, ${m.account.email}` : "not logged in") +
+    `<p style="white-space:pre-wrap;border-top:1px solid #efe3d1;padding-top:16px;margin-top:16px">${esc(m.message)}</p>`;
+  const subject = `[Contact form] ${m.topic}: ${m.name}`.replace(/[\r\n]+/g, " ");
+  return sendEmail(REPLY_TO.email, subject, layout("New message from the website", body), { email: m.email, name: m.name });
 }
 
 async function emailOf(userId: string) {

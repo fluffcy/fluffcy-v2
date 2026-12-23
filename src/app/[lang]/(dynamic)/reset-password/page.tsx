@@ -22,6 +22,7 @@ export default async function ResetPasswordPage() {
     <AuthShell title={t.auth.resetTitle}>
       <NewPasswordForm
         t={t.auth}
+        mode="reset"
         buttonLabel={t.auth.resetButton}
         successText={t.auth.resetDone}
         continueHref={homeFor(profile.role, locale)}

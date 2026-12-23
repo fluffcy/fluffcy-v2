@@ -103,7 +103,11 @@ export function DetailsForm({
 }) {
   const router = useRouter();
   const [state, action] = useActionState(saveDetails, initial);
+  // Once per save: effects run again when you come back to this page, which would push you forward again.
+  const handled = useRef<ListingFormState>(initial);
   useEffect(() => {
+    if (handled.current === state) return;
+    handled.current = state;
     if (state.ok && nextHref) router.push(nextHref);
   }, [state, nextHref, router]);
   const [mode, setMode] = useState<BookingMode>(listing.booking_mode);

@@ -38,7 +38,7 @@ export default async function AccountPage() {
 
       <Card>
         <h2 className="mb-6 text-xl font-bold text-navy">{t.account.changePassword}</h2>
-        <NewPasswordForm t={t.auth} buttonLabel={t.account.changePassword} successText={t.account.passwordSaved} />
+        <NewPasswordForm t={t.auth} mode="change" forgotHref={href("/forgot-password")} buttonLabel={t.account.changePassword} successText={t.account.passwordSaved} />
       </Card>
 
       <Card>

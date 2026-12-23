@@ -5,6 +5,8 @@ import { after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { homeFor, safeNext } from "@/lib/auth";
+import { createPublicClient } from "@/lib/supabase/public";
+import { isGuessable, MIN_PASSWORD } from "@/lib/password";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 import { addBrevoContact } from "@/lib/email";
 import { queueEvent } from "@/lib/tracking";
@@ -32,6 +34,8 @@ function mapError(err: { code?: string; status?: number; message?: string } | nu
       return "emailTaken";
     case "weak_password":
       return "weakPassword";
+    case "same_password":
+      return "samePassword";
     case "over_request_rate_limit":
     case "over_email_send_rate_limit":
       return "rateLimited";
@@ -69,6 +73,7 @@ export async function signup(_prev: FormState, form: FormData): Promise<FormStat
     return { error, values };
   }
   const d = parsed.data;
+  if (isGuessable(d.password)) return { error: "guessablePassword", values };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -143,11 +148,41 @@ export async function requestPasswordReset(_prev: FormState, form: FormData): Pr
   return { ok: true };
 }
 
+/** True when this session began with a link from our emails in the last hour (= they own the inbox). */
+function cameFromEmailLink(amr: unknown) {
+  const hourAgo = Date.now() / 1000 - 3600;
+  return (
+    Array.isArray(amr) &&
+    amr.some((m) => ["otp", "recovery", "magiclink"].includes(m?.method) && Number(m?.timestamp) > hourAgo)
+  );
+}
+
+/**
+ * New password. From the account page the current password is required, so nobody can take over an
+ * account that was left logged in. After a "forgot password" link the link itself is the proof.
+ */
 export async function updatePassword(_prev: FormState, form: FormData): Promise<FormState> {
   const password = String(form.get("password") ?? "");
-  if (password.length < 8) return { error: "weakPassword" };
+  const current = String(form.get("current_password") ?? "");
+  if (password.length < MIN_PASSWORD || password.length > 72) return { error: "weakPassword" };
+  if (password !== String(form.get("confirm_password") ?? "")) return { error: "passwordMismatch" };
+  if (isGuessable(password)) return { error: "guessablePassword" };
+
   const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const email = data?.claims?.email;
+  if (!email) return { error: "generic" };
+
+  if (!(form.get("mode") === "reset" && cameFromEmailLink(data.claims.amr))) {
+    if (!current) return { error: "wrongCurrentPassword" };
+    if (current === password) return { error: "samePassword" };
+    const checker = createPublicClient(); // separate client: doesn't touch this browser's login
+    const { error } = await checker.auth.signInWithPassword({ email, password: current });
+    if (error) return { error: mapError(error) === "rateLimited" ? "rateLimited" : error.code === "invalid_credentials" ? "wrongCurrentPassword" : "generic" };
+  }
+
   const { error } = await supabase.auth.updateUser({ password });
-  if (error) return { error: error.code === "same_password" ? "generic" : mapError(error) };
+  if (error) return { error: mapError(error) };
+  await supabase.auth.signOut({ scope: "others" }); // log out other devices (and the check above)
   return { ok: true };
 }

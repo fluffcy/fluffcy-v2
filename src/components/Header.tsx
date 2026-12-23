@@ -18,16 +18,17 @@ export async function Header() {
     { href: href("/search"), label: t.nav.findCare },
     { href: href("/how-it-works"), label: t.nav.howItWorks },
     { href: href("/about"), label: t.nav.about },
+    { href: href("/contact"), label: t.nav.contact },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-200 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
         <Link href={href("/")} aria-label="Fluffcy home">
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-semibold text-navy md:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-semibold text-navy xl:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-mint-600">
               {l.label}
@@ -35,10 +36,10 @@ export async function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSwitcher current={locale} />
           {/* Depends on who is logged in, so it streams in after the static page */}
-          <Suspense fallback={<div className="h-10 w-24 md:w-44" />}>
+          <Suspense fallback={<div className="h-10 w-24 xl:w-44" />}>
             <HeaderActions links={links} />
           </Suspense>
         </div>
@@ -79,12 +80,12 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
 
   return (
     <>
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden items-center gap-1 whitespace-nowrap xl:flex">
         {profile ? (
           <>
-            {inbox("rounded-full px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-200")}
+            {inbox("rounded-full px-3 py-2 text-sm font-semibold text-navy hover:bg-cream-200")}
             {userLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-full px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-200">
+              <Link key={l.href} href={l.href} className="rounded-full px-3 py-2 text-sm font-semibold text-navy hover:bg-cream-200">
                 {l.label}
               </Link>
             ))}
@@ -92,7 +93,7 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
           </>
         ) : (
           <>
-            <Link href={href("/login")} className="rounded-full px-4 py-2 text-sm font-semibold text-navy hover:bg-cream-200">
+            <Link href={href("/login")} className="rounded-full px-3 py-2 text-sm font-semibold text-navy hover:bg-cream-200">
               {t.nav.login}
             </Link>
             <Link href={href("/signup")} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-700">
@@ -103,8 +104,8 @@ async function HeaderActions({ links }: { links: NavLink[] }) {
       </div>
 
       {/* Phone: Inbox (with badge) stays visible next to the menu */}
-      <div className="flex items-center gap-2 md:hidden">
-        {inbox("rounded-full px-3 py-2 text-sm font-semibold text-navy")}
+      <div className="flex items-center gap-1 sm:gap-2 xl:hidden">
+        {inbox("rounded-full px-1.5 py-2 text-sm font-semibold text-navy sm:px-3")}
       {/* Mobile menu (works without JavaScript; closes itself after a tap) */}
       <MobileMenu label={t.nav.menu}>
           {[...links, ...userLinks].map((l) => (

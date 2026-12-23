@@ -18,7 +18,8 @@
     "admin": "Admin",
     "inbox": "Inbox",
     "bookings": "Bookings",
-    "safety": "Trust & safety"
+    "safety": "Trust & safety",
+    "contact": "Contact"
   },
   "footer": {
     "tagline": "Trusted pet care across Cyprus.",
@@ -258,13 +259,26 @@
       "required": "Please fill in all required fields.",
       "invalidEmail": "Please enter a valid email address.",
       "acceptTerms": "Please accept the terms to continue.",
-      "suspended": "This account has been suspended. Please contact Fluffcy."
+      "suspended": "This account has been suspended. Please contact Fluffcy.",
+      "wrongCurrentPassword": "Your current password isn't right.",
+      "passwordMismatch": "The two new passwords don't match.",
+      "samePassword": "Your new password must be different from the current one.",
+      "guessablePassword": "That password is too easy to guess. Please choose another one."
     },
     "confirmTitle": "Almost there",
     "confirmEmailText": "Tap the button to verify your email and log in to Fluffcy.",
     "confirmEmailButton": "Verify my email",
     "confirmRecoveryText": "Tap the button to choose a new password for your Fluffcy account.",
-    "confirmRecoveryButton": "Choose a new password"
+    "confirmRecoveryButton": "Choose a new password",
+    "currentPassword": "Current password",
+    "confirmPassword": "Repeat new password",
+    "already": {
+      "title": "You're already logged in",
+      "text": "Hi {name}, you're logged in. Account type: {role}.",
+      "carerTitle": "Want to look after pets too?",
+      "carerText": "Your account is a pet owner account. Write to us and we'll help you become a carer.",
+      "carerCta": "Write to us"
+    }
   },
   "account": {
     "title": "Your account",
@@ -916,5 +930,28 @@
     "accept": "Accept",
     "decline": "No thanks",
     "settings": "Cookie settings"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions, ideas or a problem? Write to us and we'll reply by email.",
+    "topic": "What is it about?",
+    "topics": {
+      "question": "A question",
+      "booking": "A booking or payment",
+      "carer": "Becoming a carer",
+      "problem": "Something isn't working"
+    },
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Your message",
+    "send": "Send message",
+    "sent": "Thank you! We got your message and will reply by email.",
+    "orEmail": "Prefer email? Write to",
+    "errors": {
+      "required": "Please fill in your name and a message of at least 5 characters.",
+      "email": "Please enter a valid email address.",
+      "tooMany": "You've sent several messages already. Please try again in an hour.",
+      "failed": "We couldn't send your message. Please email support@fluffcy.com instead."
+    }
   }
 }

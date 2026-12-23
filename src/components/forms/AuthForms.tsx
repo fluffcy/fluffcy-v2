@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useCallback, useState } from "react";
 import {
   login,
   requestPasswordReset,
@@ -11,7 +11,7 @@ import {
 } from "@/app/actions/auth";
 import type { FormState } from "@/app/actions/types";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { Alert, Field, Input, PasswordInput, PhoneInput, SubmitButton } from "@/components/ui";
+import { Alert, DoneAlert, Field, Input, PasswordInput, PhoneInput, SubmitButton } from "@/components/ui";
 
 type T = Dictionary["auth"];
 const initial: FormState = {};
@@ -180,40 +180,68 @@ export function ForgotForm({ t }: { t: T }) {
 }
 
 // ---------- New password (after reset link, or from account page) ----------
-export function NewPasswordForm({
-  t,
-  buttonLabel,
-  successText,
-  continueHref,
-  continueLabel,
-}: {
+/** Leaving the page clears typed passwords (Next.js keeps hidden pages, including what was typed). */
+const clearOnLeave = (form: HTMLFormElement | null) => () => form?.reset();
+
+type NewPasswordProps = {
   t: T;
+  /** "change" (account page) also asks for the current password */
+  mode: "change" | "reset";
   buttonLabel: string;
   successText: string;
   continueHref?: string;
   continueLabel?: string;
-}) {
+  forgotHref?: string;
+};
+
+export function NewPasswordForm(props: NewPasswordProps) {
+  const [round, setRound] = useState(0);
+  const restart = useCallback(() => setRound((n) => n + 1), []);
+  return <NewPasswordFields key={round} {...props} onLeave={restart} />;
+}
+
+function NewPasswordFields({
+  t,
+  mode,
+  buttonLabel,
+  successText,
+  continueHref,
+  continueLabel,
+  forgotHref,
+  onLeave,
+}: NewPasswordProps & { onLeave: () => void }) {
   const [state, action] = useActionState(updatePassword, initial);
+  const eye = { showLabel: t.showPassword, hideLabel: t.hidePassword };
+  if (state.ok)
+    return (
+      <div className="space-y-5">
+        <DoneAlert onLeave={onLeave}>{successText}</DoneAlert>
+        {continueHref && (
+          <Link href={continueHref} className="inline-block rounded-full bg-navy px-6 py-3 font-bold text-white">
+            {continueLabel}
+          </Link>
+        )}
+      </div>
+    );
   return (
-    <form action={action} className="space-y-5">
-      {state.ok ? (
-        <>
-          <Alert kind="success">{successText}</Alert>
-          {continueHref && (
-            <Link href={continueHref} className="inline-block rounded-full bg-navy px-6 py-3 font-bold text-white">
-              {continueLabel}
-            </Link>
-          )}
-        </>
-      ) : (
-        <>
-          <Field label={t.newPassword} hint={t.passwordHint}>
-            <PasswordInput name="password" required minLength={8} maxLength={72} autoComplete="new-password" showLabel={t.showPassword} hideLabel={t.hidePassword} />
+    <form ref={clearOnLeave} action={action} className="space-y-5">
+      <input type="hidden" name="mode" value={mode} />
+      {mode === "change" && (
+        <div>
+          <Field label={t.currentPassword}>
+            <PasswordInput name="current_password" required maxLength={72} autoComplete="current-password" {...eye} />
           </Field>
-          <ErrorAlert t={t} state={state} />
-          <SubmitButton>{buttonLabel}</SubmitButton>
-        </>
+          {forgotHref && <Link href={forgotHref} className="mt-1 inline-block text-xs font-semibold text-navy underline">{t.forgotLink}</Link>}
+        </div>
       )}
+      <Field label={t.newPassword} hint={t.passwordHint}>
+        <PasswordInput name="password" required minLength={8} maxLength={72} autoComplete="new-password" {...eye} />
+      </Field>
+      <Field label={t.confirmPassword}>
+        <PasswordInput name="confirm_password" required minLength={8} maxLength={72} autoComplete="new-password" {...eye} />
+      </Field>
+      <ErrorAlert t={t} state={state} />
+      <SubmitButton>{buttonLabel}</SubmitButton>
     </form>
   );
 }

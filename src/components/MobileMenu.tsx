@@ -13,7 +13,7 @@ export function MobileMenu({ label, children }: { label: string; children: React
   }, [pathname]);
 
   return (
-    <details ref={ref} className="group relative md:hidden">
+    <details ref={ref} className="group relative xl:hidden">
       <summary className="flex cursor-pointer list-none items-center rounded-full border border-navy/20 px-3 py-2 text-sm font-semibold text-navy [&::-webkit-details-marker]:hidden">
         {label}
       </summary>

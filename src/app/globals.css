@@ -43,3 +43,7 @@ body {
 .prose-fluffcy ol { @apply list-decimal pl-6 mb-4 space-y-1; }
 .prose-fluffcy a { @apply text-navy underline underline-offset-2; }
 .prose-fluffcy strong { @apply font-semibold text-navy; }
+
+/* Menus and buttons behave like controls, not like text you can select or place a cursor in. */
+button, summary, header a { user-select: none; }
+button:not(:disabled), summary { cursor: pointer; }
