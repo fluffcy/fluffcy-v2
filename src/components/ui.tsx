@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { useLayoutEffect, useState, type ComponentProps, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
 export const inputClass =
   "w-full rounded-xl border border-cream-200 bg-white px-4 py-3 text-ink outline-none transition placeholder:text-muted/70 focus:border-mint-600 focus:ring-2 focus:ring-mint/40";
@@ -144,6 +144,16 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 /** Success message that calls `onLeave` when the page is left, so the form is fresh again on return
  *  (Next.js keeps hidden pages alive, which would otherwise show the old message forever). */
 export function DoneAlert({ onLeave, children }: { onLeave: () => void; children: ReactNode }) {
-  useLayoutEffect(() => onLeave, [onLeave]);
+  const here = useRef(true);
+  useLayoutEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+      // Development re-runs effects right after mounting: only a real leave is still "gone" a moment later.
+      queueMicrotask(() => {
+        if (!here.current) onLeave();
+      });
+    };
+  }, [onLeave]);
   return <Alert kind="success">{children}</Alert>;
 }
