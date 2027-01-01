@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getI18n } from "@/i18n/dictionaries";
 import { AuthShell } from "@/components/AuthShell";
 import { SignupForm } from "@/components/forms/AuthForms";
-import { getCurrentProfile, homeFor } from "@/lib/auth";
+import { getCurrentProfile, homeFor, safeNext } from "@/lib/auth";
 
 // Depends on the logged-in user / URL, so it renders on every request.
 export const instant = false;
@@ -13,9 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.nav.signup };
 }
 
-export default async function SignupPage() {
+export default async function SignupPage({ searchParams }: PageProps<"/[lang]/signup">) {
   const { t, locale, href } = await getI18n();
+  const next = safeNext((await searchParams).next);
   const profile = await getCurrentProfile();
+  if (profile && next) redirect(next);
 
   // Already logged in (e.g. "Become a carer" in the footer): a second sign-up form makes no sense.
   if (profile) {
@@ -41,11 +44,16 @@ export default async function SignupPage() {
   }
 
   return (
-    <AuthShell title={t.auth.signupTitle} subtitle={t.auth.signupSubtitle} wide>
+    <AuthShell title={t.auth.signupTitle} subtitle={next ? t.auth.signupNextSubtitle : t.auth.signupSubtitle} wide>
       <SignupForm
         t={t.auth}
         locale={locale}
-        links={{ terms: href("/terms"), privacy: href("/privacy"), login: href("/login") }}
+        next={next ?? undefined}
+        links={{
+          terms: href("/terms"),
+          privacy: href("/privacy"),
+          login: next ? `${href("/login")}?next=${encodeURIComponent(next)}` : href("/login"),
+        }}
       />
     </AuthShell>
   );

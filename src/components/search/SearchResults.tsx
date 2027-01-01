@@ -102,7 +102,8 @@ export function SearchResults({
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {/* grid-cols-1 keeps the column as wide as the phone; without it one long title stretches every card. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className={mobileView === "map" ? "hidden lg:block" : ""}>
           {results.length === 0 ? (
             <div className="rounded-3xl bg-white p-10 text-center ring-1 ring-cream-200">
@@ -111,7 +112,7 @@ export function SearchResults({
               <p className="mt-1 text-sm text-muted">{labels.noneHint}</p>
             </div>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {results.map((r) => (
                 <li key={r.id} onMouseEnter={() => setHovered(r.id)} onMouseLeave={() => setHovered(null)}>
                   <Link href={r.href} className="group block overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-cream-200 transition hover:-translate-y-0.5 hover:shadow-md">

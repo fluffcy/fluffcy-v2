@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import { homeFor } from "@/lib/auth";
+import { homeFor, safeNext } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath } from "@/i18n/config";
 import { siteUrl } from "@/lib/stripe";
 import { queueEventOn } from "@/lib/tracking";
@@ -59,5 +59,8 @@ export async function POST(request: NextRequest) {
   const locale = profile && isLocale(profile.locale) ? profile.locale : fallbackLocale;
 
   if (type === "recovery") return to(localePath(locale, "/reset-password"));
-  return queueEventOn(to(profile ? homeFor(profile.role, locale, true) : localePath(locale, "/")), { name: "EmailVerified", params: { role: profile?.role } });
+  // New owners who came from a sitter's "Book" or "Message" button go back to that sitter.
+  const firstConfirm = type === "email" || type === "signup";
+  const next = firstConfirm && profile?.role === "owner" ? safeNext(data.user.user_metadata?.next) : null;
+  return queueEventOn(to(next ?? (profile ? homeFor(profile.role, locale, true) : localePath(locale, "/"))), { name: "EmailVerified", params: { role: profile?.role } });
 }

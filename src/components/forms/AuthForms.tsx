@@ -24,10 +24,13 @@ function ErrorAlert({ t, state }: { t: T; state: FormState }) {
 export function SignupForm({
   t,
   locale,
+  next,
   links,
 }: {
   t: T;
   locale: string;
+  /** Page to return to after the email is confirmed (the sitter they chose). */
+  next?: string;
   links: { terms: string; privacy: string; login: string };
 }) {
   const [state, action] = useActionState(signup, initial);
@@ -35,10 +38,19 @@ export function SignupForm({
   const v = state.values ?? {};
   const [before, afterTerms] = t.acceptTerms.split("{terms}");
   const [middle, after] = afterTerms.split("{privacy}");
+  // People sent here from "Book" may already have an account, so they see this first.
+  const loginLine = (
+    <p className="text-center text-sm text-muted">
+      {t.haveAccount}{" "}
+      <Link href={links.login} className="font-semibold text-navy underline">{t.loginButton}</Link>
+    </p>
+  );
 
   return (
     <form action={action} className="space-y-5">
       <input type="hidden" name="locale" value={locale} />
+      {next && <input type="hidden" name="next" value={next} />}
+      {next && loginLine}
 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-navy">{t.accountType}</legend>
@@ -91,10 +103,7 @@ export function SignupForm({
 
       <ErrorAlert t={t} state={state} />
       <SubmitButton className="w-full">{t.signupButton}</SubmitButton>
-      <p className="text-center text-sm text-muted">
-        {t.haveAccount}{" "}
-        <Link href={links.login} className="font-semibold text-navy underline">{t.loginButton}</Link>
-      </p>
+      {!next && loginLine}
     </form>
   );
 }

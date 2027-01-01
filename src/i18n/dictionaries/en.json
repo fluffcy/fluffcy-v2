@@ -202,6 +202,7 @@
   "auth": {
     "signupTitle": "Create your Fluffcy account",
     "signupSubtitle": "Free to join. Choose how you'll use Fluffcy.",
+    "signupNextSubtitle": "Free to join. One short form, then you're back with the sitter you chose.",
     "loginTitle": "Welcome back",
     "loginSubtitle": "Log in to your Fluffcy account.",
     "accountType": "I am a…",

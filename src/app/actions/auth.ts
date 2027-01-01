@@ -81,7 +81,8 @@ export async function signup(_prev: FormState, form: FormData): Promise<FormStat
     password: d.password,
     options: {
       emailRedirectTo: confirmUrl(),
-      data: { full_name: d.full_name, phone: d.phone, role: d.role, locale, source: readSource((await cookies()).get(SOURCE_COOKIE)?.value) },
+      // "next" brings them back to the sitter they chose, even if the email is opened on another device.
+      data: { full_name: d.full_name, phone: d.phone, role: d.role, locale, next: safeNext(raw.next), source: readSource((await cookies()).get(SOURCE_COOKIE)?.value) },
     },
   });
   if (error) return { error: mapError(error), values };

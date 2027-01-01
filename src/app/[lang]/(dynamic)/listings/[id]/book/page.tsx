@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getI18n } from "@/i18n/dictionaries";
-import { requireProfile } from "@/lib/auth";
+import { getCurrentProfile, signupPath } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { LISTING_COLUMNS, unitFor, type Listing } from "@/lib/listings";
 import { cyprusToday } from "@/lib/bookings";
@@ -19,7 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BookPage({ params }: PageProps<"/[lang]/listings/[id]/book">) {
   const { id } = await params;
   const { t, locale, href } = await getI18n();
-  const profile = await requireProfile(locale, href(`/listings/${id}/book`));
+  // Most visitors without a session are new, so offer sign-up (it links to login too).
+  const profile = await getCurrentProfile();
+  if (!profile) redirect(signupPath(locale, href(`/listings/${id}/book`)));
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
   const supabase = await createClient();

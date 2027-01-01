@@ -42,6 +42,11 @@ export async function requireProfile(locale: Locale, next: string): Promise<Prof
   return profile;
 }
 
+/** Sign-up page that brings the visitor back to `next` (e.g. the sitter they wanted to book). */
+export function signupPath(locale: Locale, next: string): string {
+  return `${localePath(locale, "/signup")}?next=${encodeURIComponent(next)}`;
+}
+
 /** Where to send someone right after they log in / verify their email. */
 export function homeFor(role: Role, locale: Locale, firstTime = false): string {
   if (role === "owner") return localePath(locale, firstTime ? "/pets?welcome=1" : "/pets");
@@ -51,6 +56,8 @@ export function homeFor(role: Role, locale: Locale, firstTime = false): string {
 /** Only allow same-site relative redirects (prevents ?next=https://evil.com). */
 export function safeNext(next: unknown): string | null {
   if (typeof next !== "string") return null;
-  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return null;
+  if (!next.startsWith("/") || next.startsWith("//") || next.length > 300) return null;
+  // Browsers drop tabs/newlines and read "\" as "/", so "/<tab>/evil.com" would leave the site.
+  if (/[\u0000-\u001f\\]/.test(next)) return null;
   return next;
 }

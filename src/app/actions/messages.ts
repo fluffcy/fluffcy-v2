@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { signupPath } from "@/lib/auth";
 import { defaultLocale, isLocale, localePath, type Locale } from "@/i18n/config";
 
 export type MessageErrorKey = "generic" | "tooMany" | "unavailable" | "ownListing";
@@ -29,7 +30,7 @@ export async function startConversation(form: FormData) {
   const back = localePath(locale, `/listings/${listingId.data}`);
 
   const { supabase, userId } = await session();
-  if (!userId) redirect(`${localePath(locale, "/login")}?next=${encodeURIComponent(back)}`);
+  if (!userId) redirect(signupPath(locale, back));
 
   const { data: existing } = await supabase
     .from("conversations")
