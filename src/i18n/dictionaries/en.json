@@ -712,6 +712,9 @@
   },
   "search": {
     "title": "Find pet care in Cyprus",
+    "trust": "We confirm every sitter's ID and speak with them before their profile goes live.",
+    "trustLink": "How we check",
+    "near": "Where are you? We'll show the nearest sitters first.",
     "resultsOne": "1 result",
     "resultsMany": "{n} results",
     "none": "No listings match your search yet.",

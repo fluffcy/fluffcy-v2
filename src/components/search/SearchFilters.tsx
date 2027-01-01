@@ -60,7 +60,14 @@ export function SearchFilters({
   const select = (name: string, value: string, options: Option[], any?: string, label?: string) => (
     <label className="block">
       <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
-      <select value={value} onChange={(e) => go({ [name]: e.target.value, bbox: name === "district" ? "" : sp.get("bbox") ?? "" })} className={`${inputClass} py-2.5`}>
+      <select value={value} onChange={(e) =>
+          go({
+            [name]: e.target.value,
+            bbox: name === "district" ? "" : sp.get("bbox") ?? "",
+            // Choosing an order replaces "nearest first".
+            near: name === "sort" ? "" : sp.get("near") ?? "",
+          })
+        } className={`${inputClass} py-2.5`}>
         {any && <option value="">{any}</option>}
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>

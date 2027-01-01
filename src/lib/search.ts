@@ -5,6 +5,14 @@ import { SERVICE_TYPES, type ServiceCode } from "@/lib/services";
 import { CYPRUS } from "@/lib/listings";
 
 export const DISTRICTS = ["Nicosia", "Limassol", "Larnaca", "Paphos", "Famagusta"] as const;
+/** Town centres, used to show the nearest sitters first (?near=Limassol). */
+const TOWNS: Record<(typeof DISTRICTS)[number], [number, number]> = {
+  Nicosia: [35.17, 33.36],
+  Limassol: [34.68, 33.04],
+  Larnaca: [34.92, 33.63],
+  Paphos: [34.77, 32.42],
+  Famagusta: [35.04, 33.98], // Paralimni, the centre of the free area
+};
 export const SORTS = ["newest", "price_asc", "price_desc"] as const;
 export type Sort = (typeof SORTS)[number];
 
@@ -36,6 +44,26 @@ export type SearchResult = {
   avg_rating: number | null;
   review_count: number;
 };
+
+/** The town chosen with ?near=…, or undefined. Works in ad links too. */
+export function parseNear(sp: Record<string, string | string[] | undefined>) {
+  const near = typeof sp.near === "string" ? sp.near.trim().toLowerCase() : "";
+  return DISTRICTS.find((d) => d.toLowerCase() === near);
+}
+
+/** Sitters in the chosen district first, then everyone else by distance. Nobody is hidden. */
+export function nearestFirst(results: SearchResult[], near: (typeof DISTRICTS)[number]): SearchResult[] {
+  const [lat, lng] = TOWNS[near];
+  const km = (r: SearchResult) => {
+    const home = DISTRICTS.find((d) => r.area?.toLowerCase().includes(d.toLowerCase()));
+    const [a, b] = r.lat_public != null && r.lng_public != null ? [r.lat_public, r.lng_public] : home ? TOWNS[home] : [];
+    if (a == null || b == null) return 9999; // no location: last
+    // Flat-earth distance is exact enough for an island this size.
+    const away = Math.hypot((a - lat) * 111, (b - lng) * 91);
+    return home === near ? away : 1000 + away;
+  };
+  return results.map((r) => [km(r), r] as const).sort((x, y) => x[0] - y[0]).map(([, r]) => r);
+}
 
 /** Turn ?service=…&district=… into safe, validated filters. Anything unexpected is ignored. */
 export function parseFilters(sp: Record<string, string | string[] | undefined>): SearchFilters {
